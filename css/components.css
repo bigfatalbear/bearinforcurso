@@ -192,6 +192,38 @@ button.button {
   background: rgb(255 255 255 / 10%);
 }
 
+.whatsapp-support {
+  position: fixed;
+  z-index: 30;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  max-width: calc(100vw - 2rem);
+  min-height: 50px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: #0b6b46;
+  color: #fff;
+  box-shadow: 0 10px 28px rgb(7 34 24 / 30%);
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.whatsapp-support:hover {
+  transform: translateY(-2px);
+  background: #095b3c;
+}
+
+.whatsapp-support svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: 0 0 auto;
+}
+
 .course-info-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

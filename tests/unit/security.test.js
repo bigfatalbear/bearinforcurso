@@ -37,3 +37,12 @@ test("InfinitePay webhook verifies payment with provider and grants access atomi
   assert.match(migration, /grant execute on function public\.confirmar_pedido_infinitepay[\s\S]*to service_role/i);
   assert.doesNotMatch(migration, /grant execute on function public\.confirmar_pedido_infinitepay[^;]*to anon/i);
 });
+
+test("global support link opens a prefilled WhatsApp chat", async () => {
+  const html = await readFile(new URL("../../index.html", import.meta.url), "utf8");
+  assert.ok(html.indexOf('class="whatsapp-support"') > html.indexOf("</main>"));
+  assert.match(html, /class="whatsapp-support"[\s\S]*?href="https:\/\/wa\.me\/5571999383974\?text=guerreiro%20eu%20tenho%20uma%20duvida%20sobre%20tal%20assunto"/);
+  assert.match(html, /aria-label="Falar com o suporte pelo WhatsApp"/);
+  assert.match(html, /<span>Tirar dúvida no WhatsApp<\/span>/);
+  assert.match(html, /target="_blank"[\s\S]*?rel="noopener noreferrer"/);
+});

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "bearinforcurso-static-";
-const CACHE_VERSION = `${CACHE_PREFIX}0.1.13`;
+const CACHE_VERSION = `${CACHE_PREFIX}0.1.14`;
 const PRECACHE_URLS = [
   "./",
   "./index.html",

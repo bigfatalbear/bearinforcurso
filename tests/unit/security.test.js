@@ -46,3 +46,8 @@ test("global support link opens a prefilled WhatsApp chat", async () => {
   assert.match(html, /<span>Tirar dúvida no WhatsApp<\/span>/);
   assert.match(html, /target="_blank"[\s\S]*?rel="noopener noreferrer"/);
 });
+
+test("public course copy does not expose internal Supabase price administration", async () => {
+  const app = await readFile(new URL("../../js/app.js", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /Os preços podem ser alterados no catálogo do Supabase/);
+});

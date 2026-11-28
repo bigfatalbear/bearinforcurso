@@ -128,7 +128,7 @@ async function renderCourse() {
   const progress = await getProgress();
   setPageTitle("Trilhas");
   return `<header class="page-heading"><p class="eyebrow">BIBLIOTECA DE CONTEÚDOS</p><h1>Trilhas de informática</h1><p>Conteúdo prático para diferentes níveis. A primeira trilha está aberta gratuitamente.</p></header>
-  <div class="price-notice" role="note">Módulo 1 gratuito. Os demais têm pagamento único e acesso permanente pelo checkout InfinitePay. Os preços podem ser alterados no catálogo do Supabase.</div>
+  <div class="price-notice" role="note">A primeira trilha é gratuita. Os demais módulos têm pagamento único e acesso permanente pelo checkout InfinitePay.</div>
   <div class="section card-grid">${getCourseModules().map((module) => renderModuleCard(module, progress)).join("")}</div>`;
 }
 

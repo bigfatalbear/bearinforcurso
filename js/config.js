@@ -5,7 +5,7 @@ const supabaseAnonKey = String(PUBLIC_CONFIG.supabaseAnonKey ?? "").trim();
 
 export const APP_CONFIG = Object.freeze({
   name: "BearInforCurso",
-  version: "0.1.14",
+  version: "0.1.15",
   ownerId: "2dfce9de-de4b-57ae-a291-a170c20195cd",
   basePath: new URL(".", document.baseURI).pathname,
   features: Object.freeze({

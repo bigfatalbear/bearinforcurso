@@ -42,7 +42,7 @@ Chaves públicas não substituem RLS. Não coloque `service_role`, tokens admini
 
 ## Seed de conteúdo
 
-`js/course-data.js` é a fonte de verdade do curso incorporado. Depois de alterar o conteúdo, execute `npm run generate:seed` para atualizar as linhas SQL. Preços no seed ficam em zero até que uma política comercial seja aprovada. A primeira trilha é gratuita.
+`js/course-data.js` é a fonte de verdade do curso incorporado. Depois de alterar o conteúdo, execute `npm run generate:seed` para validar as aulas com `validateCourse` e atualizar as linhas SQL. A primeira trilha é gratuita; os preços dos módulos pagos aprovados são R$ 19,90, R$ 24,90 e R$ 29,90.
 
 ## Administração local
 

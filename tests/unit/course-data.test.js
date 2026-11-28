@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { courseModules, findLesson, validateCourse } from "../../js/course-data.js";
+import { allLessons, courseModules, findLesson, validateCourse } from "../../js/course-data.js";
 import { PIX_PAYLOAD } from "../../js/payments.js";
 import { parseRoute } from "../../js/router.js";
 
@@ -25,9 +25,25 @@ test("first lesson includes the required interactive learning steps", () => {
   assert.ok(result.lesson.audioScript.length > 10);
 });
 
+test("course covers essential digital tasks across fourteen validated lessons", () => {
+  assert.deepEqual(validateCourse(courseModules), []);
+  const lessons = allLessons();
+  assert.equal(lessons.length, 14);
+  assert.equal(lessons.reduce((minutes, { lesson }) => minutes + lesson.durationMinutes, 0), 133);
+  const content = JSON.stringify(courseModules).toLowerCase();
+  for (const topic of [
+    "ligar e desligar", "wi-fi", "renomear", "downloads", "e-mail",
+    "whatsapp web", "videochamadas", "pdf", "formulários online",
+    "planilhas", "google drive", "onedrive", "verificação em duas etapas",
+    "boleto", "gov.br", "segundas vias", "programas travados", "reiniciar",
+  ]) {
+    assert.ok(content.includes(topic), `missing course topic: ${topic}`);
+  }
+});
+
 test("hotspot coordinates are validated instead of silently clamped", () => {
   const modules = structuredClone(courseModules);
-  modules[0].lessons[0].cards[4].hotspots[0].x = 101;
+  modules[0].lessons[0].cards.find((card) => card.type === "hotspot").hotspots[0].x = 101;
   assert.match(validateCourse(modules).join(" "), /entre 0 e 100/);
 });
 

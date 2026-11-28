@@ -37,3 +37,7 @@ export function navigate(path) {
 export function routeHref(path) {
   return `#${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+export function safeLessonRoute(path) {
+  return typeof path === "string" && /^\/aula\/[a-z0-9_-]+$/i.test(path) ? path : null;
+}

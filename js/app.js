@@ -3,7 +3,7 @@ import { courseModules, findLesson, findModule, getCourseModules, setCourseModul
 import { getLocalProfile, updateLocalProfile, authStatus, signIn, signUp, requestPasswordRecovery, updatePassword, signOut, getAuthSession, completeAuthCallback } from "./auth.js";
 import { getLessonProgress, getOverallProgress, getProgress, saveLessonProgress } from "./state.js";
 import { storage, preferences } from "./storage.js";
-import { parseRoute, navigate, routeHref } from "./router.js";
+import { parseRoute, navigate, routeHref, safeLessonRoute } from "./router.js";
 import { renderLessonCard, getCardCount } from "./lesson-engine.js";
 import { copyPixCode, openSupportModal, closeModal, handleModalBackdrop } from "./payments.js";
 import { registerOfflineSupport, updateConnectionBanner, applyServiceWorkerUpdate } from "./offline.js";
@@ -64,6 +64,10 @@ async function renderHome() {
   const progress = await getProgress();
   const summary = await getOverallProgress(allLessons());
   const next = getLastLesson(progress);
+  const signedIn = Boolean(getAuthSession()?.access_token);
+  const firstLessonId = allLessons()[0]?.lesson.id;
+  const startLessonPath = `/aula/${encodeURIComponent(signedIn && next ? next.lesson.id : firstLessonId)}`;
+  const startPath = signedIn ? startLessonPath : `/cadastro?next=${encodeURIComponent(startLessonPath)}`;
   const onboardingSkipped = preferences.get("onboardingSkipped", false);
   const modules = getCourseModules();
   const paidPrices = modules.filter((module) => !module.free).map(modulePrice).filter((price) => Number.isInteger(price) && price > 0);
@@ -78,7 +82,7 @@ async function renderHome() {
         <li>Aulas práticas</li><li>Sem pressa</li><li>Do básico em diante</li>
       </ul>
       <div class="hero-actions">
-        <a class="button button-secondary" href="${routeHref(next ? `/aula/${encodeURIComponent(next.lesson.id)}` : "/curso")}">Vamos começar</a>
+        <a class="button button-secondary" href="${routeHref(startPath)}">Vamos começar</a>
         <a class="button button-quiet" href="${routeHref("/curso")}">Conhecer o curso</a>
       </div>
     </div>
@@ -213,24 +217,34 @@ function renderProfile() {
     </form>`;
 }
 
-function renderAuthPage(page) {
+function authReturnPath(query) {
+  const candidate = safeLessonRoute(query instanceof URLSearchParams ? query.get("next") : query);
+  if (!candidate) return null;
+  const lessonId = parseRoute(`#${candidate}`).params.id;
+  return findLesson(lessonId) ? candidate : null;
+}
+
+function renderAuthPage(page, query) {
   const labels = {
     login: ["Entrar", "Use sua conta para sincronizar o progresso entre dispositivos."],
-    cadastro: ["Criar conta", "Crie uma conta para guardar seu progresso online."],
+    cadastro: ["Criar conta", "Faça seu cadastro para começar a primeira aula. Você pode continuar no seu ritmo depois."],
     "recuperar-senha": ["Recuperar acesso", "Informe seu e-mail para receber um link seguro."],
     "redefinir-senha": ["Redefinir senha", "Escolha uma nova senha para sua conta."],
   };
   const [title, message] = labels[page] ?? labels.login;
   const configured = authStatus().connected;
+  const nextPath = authReturnPath(query);
+  const nextParam = nextPath ? `?next=${encodeURIComponent(nextPath)}` : "";
   setPageTitle(title);
   const form = configured ? `<form id="auth-form" data-auth-action="${escapeHtml(page)}">
       ${page === "cadastro" ? `<label class="form-field">Nome<input name="name" maxlength="60" autocomplete="name"></label>` : ""}
       ${page !== "redefinir-senha" ? `<label class="form-field">E-mail<input name="email" type="email" required autocomplete="email"></label>` : ""}
-      ${page === "redefinir-senha" || page === "login" || page === "cadastro" ? `<label class="form-field">${page === "redefinir-senha" ? "Nova senha" : "Senha"}<input name="password" type="password" required minlength="8" autocomplete="${page === "login" ? "current-password" : "new-password"}"></label>` : ""}
+      ${page === "redefinir-senha" || page === "login" || page === "cadastro" ? `<div class="form-field"><label for="auth-password">${page === "redefinir-senha" ? "Nova senha" : "Senha"}</label><div class="password-input"><input id="auth-password" name="password" type="password" required ${page !== "login" ? `minlength="8"` : ""} autocomplete="${page === "login" ? "current-password" : "new-password"}"><button class="password-toggle" type="button" data-action="toggle-password" data-password-target="auth-password" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path class="password-toggle-slash" d="m3 3 18 18"></path></svg></button></div></div>` : ""}
+      ${nextPath ? `<input type="hidden" name="next" value="${escapeHtml(nextPath)}">` : ""}
       <button class="button button-primary" type="submit">${escapeHtml(title)}</button>
-      ${page === "login" ? `<a href="#/recuperar-senha">Esqueci minha senha</a><a href="#/cadastro">Criar conta</a>` : `<a href="#/login">Voltar para entrar</a>`}
+      ${page === "login" ? `<a href="${routeHref(`/recuperar-senha${nextParam}`)}">Esqueci minha senha</a><a href="${routeHref(`/cadastro${nextParam}`)}">Criar conta</a>` : page === "cadastro" ? `<a href="${routeHref(`/login${nextParam}`)}">Já tenho conta? Entrar</a><a href="${routeHref(`/recuperar-senha${nextParam}`)}">Esqueci minha senha</a>` : `<a href="${routeHref(`/login${nextParam}`)}">Voltar para entrar</a>`}
     </form>` : `<div class="alert-box" role="status">${escapeHtml(message)} Configure somente URL e chave anon pública em <code>js/public-config.js</code>. Nunca use service role no navegador.</div>`;
-  return `<section class="auth-panel card"><p class="eyebrow">CONTA ONLINE</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p>${form}<p id="auth-feedback" role="status" aria-live="polite"></p><a class="button button-outline" href="#/perfil">Continuar com perfil local</a><p class="muted">Aulas gratuitas e progresso local continuam disponíveis sem conta.</p></section>`;
+  return `<section class="auth-panel card"><p class="eyebrow">CONTA ONLINE</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p>${form}<p id="auth-feedback" role="status" aria-live="polite"></p>${page === "login" ? `<p class="muted">Seu progresso continua salvo neste dispositivo. Para iniciar uma aula, entre ou crie sua conta.</p>` : page === "cadastro" ? `<p class="muted">A conta é necessária para iniciar as aulas. O progresso também fica salvo neste dispositivo.</p>` : ""}</section>`;
 }
 
 function renderHotspotEditor(lesson) {
@@ -392,6 +406,10 @@ function renderNotFound() {
 async function renderRoute() {
   const route = parseRoute();
   try {
+    if (route.name === "aula" && findLesson(route.params.id) && !getAuthSession()?.access_token) {
+      navigate(`/cadastro?next=${encodeURIComponent(route.path)}`);
+      return;
+    }
     const view = await ({
       inicio: renderHome,
       "": renderHome,
@@ -400,10 +418,10 @@ async function renderRoute() {
       aula: () => renderLesson(route.params.id),
       progresso: renderProgressPage,
       perfil: renderProfile,
-      login: () => renderAuthPage("login"),
-      cadastro: () => renderAuthPage("cadastro"),
-      "recuperar-senha": () => renderAuthPage("recuperar-senha"),
-      "redefinir-senha": () => renderAuthPage("redefinir-senha"),
+      login: () => renderAuthPage("login", route.query),
+      cadastro: () => renderAuthPage("cadastro", route.query),
+      "recuperar-senha": () => renderAuthPage("recuperar-senha", route.query),
+      "redefinir-senha": () => renderAuthPage("redefinir-senha", route.query),
       "pagamento-retorno": renderPaymentReturn,
       admin: renderAdmin,
       sobre: renderAbout,
@@ -634,6 +652,16 @@ async function handleAction(event) {
       case "pix": openSupportModal(); break;
       case "close-modal": closeModal(); break;
       case "copy-pix": await copyPixCode(); break;
+      case "toggle-password": {
+        const input = document.getElementById(button.dataset.passwordTarget);
+        if (!(input instanceof HTMLInputElement)) break;
+        const visible = input.type === "password";
+        input.type = visible ? "text" : "password";
+        button.setAttribute("aria-pressed", String(visible));
+        button.setAttribute("aria-label", visible ? "Ocultar senha" : "Mostrar senha");
+        button.title = visible ? "Ocultar senha" : "Mostrar senha";
+        break;
+      }
       case "previous-card": await changeCard(-1); break;
       case "next-card": await changeCard(1); break;
       case "complete-lesson": await completeLesson(); break;
@@ -765,16 +793,19 @@ document.addEventListener("submit", (event) => {
           ? requestPasswordRecovery(values.get("email"))
           : updatePassword(values.get("password"));
     task.then(async () => {
+      const nextPath = authReturnPath(values.get("next"));
       if (feedback) feedback.textContent = action === "cadastro"
-        ? "Cadastro enviado. Confira seu e-mail caso a confirmação esteja habilitada."
+        ? getAuthSession()?.access_token
+          ? "Conta criada. Vamos começar sua aula."
+          : "Cadastro enviado. Confirme seu e-mail para ativar a conta; depois, entre para começar a aula."
         : action === "recuperar-senha"
           ? "Se a conta existir, você receberá instruções por e-mail."
           : "Operação concluída.";
-      if (action === "login") {
+      if (action === "login" || (action === "cadastro" && getAuthSession()?.access_token)) {
         await hydrateRemoteProgress();
         await hydrateRemoteEntitlements();
         await hydrateRemoteCatalog();
-        navigate("/perfil");
+        navigate(nextPath || "/perfil");
       }
     }).catch((error) => {
       if (feedback) feedback.textContent = error.message;

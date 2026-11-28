@@ -967,6 +967,45 @@ kbd {
   color: var(--color-text);
 }
 
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 3.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.password-toggle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.password-toggle[aria-pressed="true"] .password-toggle-slash {
+  display: none;
+}
+
 .admin-grid {
   display: grid;
   grid-template-columns: minmax(210px, 0.7fr) minmax(0, 1.3fr);

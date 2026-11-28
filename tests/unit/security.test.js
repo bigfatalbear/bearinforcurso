@@ -45,7 +45,7 @@ test("global support link opens a prefilled WhatsApp chat", async () => {
   assert.ok(supportLink);
   const supportUrl = new URL(supportLink);
   assert.equal(supportUrl.pathname, "/5571999383974");
-  assert.equal(supportUrl.searchParams.get("text"), "Olá, guerreiro! Sou aluno(a) do BearInforCurso e estou com uma dúvida sobre [assunto]. Minha dúvida é: [descreva aqui]. Pode me ajudar, por favor? Obrigado(a)!");
+  assert.equal(supportUrl.searchParams.get("text"), "Olá, guerreiro! Sou aluno(a) do BearInforCurso e estou com uma dúvida sobre uma das aulas. Quando puder, você poderia me ajudar? Obrigado(a)!");
   assert.match(html, /aria-label="Falar com o suporte pelo WhatsApp"/);
   assert.match(html, /<span>Tirar dúvida no WhatsApp<\/span>/);
   assert.match(html, /target="_blank"[\s\S]*?rel="noopener noreferrer"/);

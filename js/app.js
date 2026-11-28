@@ -102,7 +102,7 @@ async function renderHome() {
   </section>
   <section class="section price-overview" aria-labelledby="price-heading">
     <div><p class="eyebrow">PREÇO SEM SURPRESA</p><h2 id="price-heading">Uma trilha grátis. O resto, no seu tempo.</h2><p>A primeira trilha é gratuita. As demais são compradas separadamente, em pagamento único e com acesso permanente — sem mensalidade.</p></div>
-    <div class="price-overview-detail"><strong>${escapeHtml(priceRange)}</strong><span>valores sugeridos por módulo pago</span><span class="price-status">${APP_CONFIG.features.payments ? "Checkout disponível" : "Checkout em configuração · sem cobrança ativa"}</span></div>
+    <div class="price-overview-detail"><strong>${escapeHtml(priceRange)}</strong><span>por módulo pago, sem mensalidade</span><span class="price-status">${APP_CONFIG.features.payments ? "Checkout InfinitePay disponível" : "Checkout em configuração · sem cobrança ativa"}</span></div>
   </section>
   <section class="section" aria-labelledby="progress-heading">
     <div class="section-heading"><div><p class="eyebrow">SUA JORNADA</p><h2 id="progress-heading">Progresso geral</h2></div><a href="#/progresso">Detalhes</a></div>
@@ -128,7 +128,7 @@ async function renderCourse() {
   const progress = await getProgress();
   setPageTitle("Trilhas");
   return `<header class="page-heading"><p class="eyebrow">BIBLIOTECA DE CONTEÚDOS</p><h1>Trilhas de informática</h1><p>Conteúdo prático para diferentes níveis. A primeira trilha está aberta gratuitamente.</p></header>
-  <div class="price-notice" role="note">Valores sugeridos por módulo, em pagamento único e com acesso permanente. O checkout ainda está em configuração; nenhuma cobrança está ativa. Os preços podem ser alterados no catálogo do Supabase.</div>
+  <div class="price-notice" role="note">Módulo 1 gratuito. Os demais têm pagamento único e acesso permanente pelo checkout InfinitePay. Os preços podem ser alterados no catálogo do Supabase.</div>
   <div class="section card-grid">${getCourseModules().map((module) => renderModuleCard(module, progress)).join("")}</div>`;
 }
 

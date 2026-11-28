@@ -12,9 +12,9 @@ Auth remoto fica desativado enquanto `js/public-config.js` não tiver a URL e a 
 
 O MVP guarda dados no IndexedDB do navegador atual. Limpar os dados do site remove o progresso local. Exportações de conteúdo não incluem progresso pessoal.
 
-### Módulos pagos aparecem bloqueados
+### Checkout não abre ou o módulo continua bloqueado após pagar
 
-O checkout ainda está desativado até que o Checkout Integrado seja habilitado na conta InfinitePay e `INFINITEPAY_HANDLE`, `INFINITEPAY_API_KEY` e `INFINITEPAY_ENABLED` estejam nos secrets das Edge Functions. O módulo 1 é gratuito; os módulos 2–4 usam preços editáveis em `public.modulos.preco_centavos`. Não conceda acesso manual pelo cliente.
+Confirme que a pessoa está autenticada, que a Edge Function `criar-checkout-infinitepay` responde e que os secrets `INFINITEPAY_HANDLE`, `INFINITEPAY_API_KEY` e `INFINITEPAY_ENABLED=true` estão configurados no Supabase. Para pagamento confirmado sem acesso, confira os logs da Edge Function `webhook-infinitepay`; a liberação depende da verificação oficial `/payment_check`. Não conceda acesso manual pelo cliente.
 
 ### O modo offline não aparece
 

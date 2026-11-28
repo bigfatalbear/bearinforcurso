@@ -1,6 +1,6 @@
 # Guia de conteúdo
 
-`js/course-data.js` contém quatro módulos iniciais. O primeiro é gratuito; os módulos 2–4 têm preços sugeridos de R$ 19,90, R$ 24,90 e R$ 29,90, em pagamento único e com acesso permanente. O checkout permanece desativado até a configuração da InfinitePay. A primeira aula cobre objetivos, explicação, hotspot, atalhos, dica, desafio de dois minutos, modo entusiasta, revisão, roteiro opcional de áudio e conclusão. O conteúdo de todos os módulos está no repositório público e, portanto, não é conteúdo confidencial.
+`js/course-data.js` contém quatro módulos iniciais. O primeiro é gratuito; os módulos 2–4 custam R$ 19,90, R$ 24,90 e R$ 29,90, em pagamento único e com acesso permanente. O checkout InfinitePay confirma pagamentos no servidor antes de liberar o acesso. A primeira aula cobre objetivos, explicação, hotspot, atalhos, dica, desafio de dois minutos, modo entusiasta, revisão, roteiro opcional de áudio e conclusão. O conteúdo de todos os módulos está no repositório público e, portanto, não é conteúdo confidencial.
 
 ## Estrutura de etapa
 

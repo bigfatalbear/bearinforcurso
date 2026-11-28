@@ -83,7 +83,7 @@ button.button {
 .hero {
   display: grid;
   min-height: 340px;
-  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
   align-items: center;
   gap: var(--space-6);
   overflow: hidden;
@@ -134,18 +134,17 @@ button.button {
 .hero-art {
   display: grid;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: var(--radius-md);
-  background: #fff;
-  box-shadow: 0 16px 35px rgb(4 28 47 / 25%);
+  overflow: visible;
 }
 
 .hero-art img {
   display: block;
   width: 100%;
-  max-width: 440px;
+  max-width: 520px;
   height: auto;
+  border: 3px solid rgb(255 255 255 / 92%);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 42px rgb(4 28 47 / 32%);
 }
 
 .section {

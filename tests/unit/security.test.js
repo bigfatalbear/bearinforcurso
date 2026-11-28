@@ -23,7 +23,7 @@ test("InfinitePay checkout uses server prices and fails closed while disabled", 
   assert.match(checkout, /valid_until:/);
   assert.doesNotMatch(checkout, /body\.price|body\.amount|price:\s*body\./);
   assert.match(checkout, /https:\/\/api\.checkout\.infinitepay\.io\/links/);
-  assert.match(config, /payments: false/);
+  assert.match(config, /payments: true/);
 });
 
 test("InfinitePay webhook verifies payment with provider and grants access atomically", async () => {

@@ -16,16 +16,16 @@
 - Provisionar admin por canal confiável e revisão humana. Nunca adicionar credencial de admin ao frontend.
 - Aplicar/testar migrations e policies com contas anon, aluno, aluno pago e admin.
 - Confirmar domínio Supabase e ajustar `connect-src` da CSP se necessário.
-- O Checkout Integrado InfinitePay não assina webhooks. Cada aviso precisa ser verificado no endpoint oficial `/payment_check`; o pedido é atualizado e o acesso liberado em uma função SQL idempotente, somente com credencial `service_role` server-side.
+- O Checkout Integrado InfinitePay não assina webhooks. Cada aviso é verificado no endpoint oficial `/payment_check`; o pedido é atualizado e o acesso liberado em uma função SQL idempotente, somente com credencial `service_role` server-side.
 - Configurar secrets exclusivamente nas Edge Functions/secret manager.
 - Revisar headers do hosting. GitHub Pages não permite configurar todos os headers HTTP, então CSP via meta é defesa parcial.
-- Revisar os preços sugeridos e publicar termos de compra/reembolso e informações comerciais antes de cobrar.
-- O checkout permanece desativado até a conta InfinitePay habilitar Checkout Integrado e os secrets `INFINITEPAY_HANDLE`, `INFINITEPAY_API_KEY` e `INFINITEPAY_ENABLED` serem configurados nas Edge Functions.
+- Manter os secrets `INFINITEPAY_HANDLE`, `INFINITEPAY_API_KEY` e `INFINITEPAY_ENABLED` somente no Supabase. Não os inclua no frontend, em issues ou no Git.
+- Publicar e manter termos de compra/reembolso e informações comerciais claras para os compradores.
 - Testar política de upload antes de habilitar buckets. Uploads não estão disponíveis no MVP.
 
 ## Funcionalidades deliberadamente desativadas
 
-Supabase Auth e sincronização remota estão configurados; e-mail exige confirmação pela configuração padrão do projeto. InfinitePay está implementada, mas checkout e webhook permanecem desativados até a configuração das credenciais e da conta. Upload e IA estão desativados. A rota `#/admin` é um editor local de rascunho, não um painel administrativo seguro para publicar em produção. As aulas atuais também estão no repositório público, portanto o controle de acesso da interface não as torna confidenciais.
+Supabase Auth e sincronização remota estão configurados; e-mail exige confirmação pela configuração padrão do projeto. InfinitePay está ativa, com validação server-side do pagamento. Upload e IA estão desativados. A rota `#/admin` é um editor local de rascunho, não um painel administrativo seguro para publicar em produção. As aulas atuais também estão no repositório público, portanto o controle de acesso da interface não as torna confidenciais.
 
 ## Reporte de incidentes
 

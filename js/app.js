@@ -78,7 +78,7 @@ async function renderHome() {
         <li>Aulas práticas</li><li>Sem pressa</li><li>Do básico em diante</li>
       </ul>
       <div class="hero-actions">
-        <a class="button button-secondary" href="${routeHref(next ? `/aula/${encodeURIComponent(next.lesson.id)}` : "/curso")}">${next ? "Continuar aprendendo" : "Começar pela trilha gratuita"}</a>
+        <a class="button button-secondary" href="${routeHref(next ? `/aula/${encodeURIComponent(next.lesson.id)}` : "/curso")}">Vamos começar</a>
         <a class="button button-quiet" href="${routeHref("/curso")}">Conhecer o curso</a>
       </div>
     </div>

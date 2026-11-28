@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "bearinforcurso-static-";
-const CACHE_VERSION = `${CACHE_PREFIX}0.1.12`;
+const CACHE_VERSION = `${CACHE_PREFIX}0.1.13`;
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -34,7 +34,9 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS)));
+  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(
+    PRECACHE_URLS.map((url) => new Request(new URL(url, self.registration.scope), { cache: "reload" })),
+  )));
 });
 
 self.addEventListener("activate", (event) => {

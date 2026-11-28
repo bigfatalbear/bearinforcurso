@@ -12,6 +12,7 @@ const requiredFiles = [
   "sw.js",
   "offline.html",
   "js/app.js",
+  "js/auth-callback.js",
   "js/config.js",
   "js/public-config.js",
   "js/storage.js",
@@ -41,6 +42,7 @@ const requiredFiles = [
   "tests/unit/course-data.test.js",
   "tests/unit/state.test.js",
   "tests/unit/security.test.js",
+  "tests/unit/auth-callback.test.js",
 ];
 
 for (const file of requiredFiles) {

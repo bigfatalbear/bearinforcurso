@@ -2,9 +2,7 @@ name: Validate and deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +25,7 @@ jobs:
         run: test -f dist/index.html && test -f dist/manifest.json && test -f dist/sw.js
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -38,6 +36,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 22

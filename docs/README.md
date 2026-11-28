@@ -28,12 +28,11 @@ O perfil de estudante e o progresso são locais. Não são uma conta autenticada
 
 ## Configuração pública do Supabase
 
-Quando um projeto estiver provisionado:
+Projeto Supabase vinculado: `hvpmyxpwfxseuyluqkss` (BearInforCurso).
 
-1. Configure apenas a URL do projeto e a chave **anon/public** em `js/public-config.js`.
-2. Aplique `supabase/migrations/20261128000000_initial_schema.sql`.
-3. Atualize os dados de curso e aplique `supabase/seed.sql`.
-4. Configure Auth URLs e provedores no Supabase conforme o domínio usado.
+1. `js/public-config.js` contém somente a URL e a chave **publishable** (pública).
+2. A migration e o seed local definem o schema e as trilhas publicadas.
+3. Auth usa GitHub Pages como URL principal e localhost como URL de desenvolvimento.
 
 Chaves públicas não substituem RLS. Não coloque `service_role`, tokens administrativos ou chaves privadas no JavaScript. O exemplo de ambiente deixa variáveis sem valor; segredos server-side devem ser definidos como secrets da Edge Function, nunca em `.env` com commit.
 
@@ -55,4 +54,4 @@ O modal de apoio exibe um QR local gerado do payload PIX fornecido, sem API exte
 
 ## GitHub Pages
 
-O workflow `.github/workflows/deploy.yml` testa e constrói `dist/`. Em pull requests, somente valida; no branch `main`, publica automaticamente no ambiente GitHub Pages. Habilite Pages usando GitHub Actions nas configurações do repositório. Nenhum secret é necessário para o deploy estático do MVP.
+O workflow `.github/workflows/deploy.yml` testa e constrói `dist/`. Em pull requests, somente valida; no branch padrão, publica automaticamente no ambiente GitHub Pages. Nenhum secret é necessário para o deploy estático do MVP.

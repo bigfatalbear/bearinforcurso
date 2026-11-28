@@ -1,5 +1,6 @@
 import { APP_CONFIG } from "./config.js";
 import { getLearnerProfile, saveLearnerProfile } from "./state.js";
+import { parseAuthCallback } from "./auth-callback.js";
 
 export function authStatus() {
   return {
@@ -107,6 +108,38 @@ export async function signOut() {
 
 export function getAuthSession() {
   return readSession();
+}
+
+export async function completeAuthCallback() {
+  const callback = parseAuthCallback(window.location.hash);
+  if (!callback) return null;
+
+  const hasError = Boolean(callback.error);
+  const route = hasError ? "/login" : callback.type === "recovery" ? "/redefinir-senha" : "/perfil";
+  const replaceRoute = (nextRoute) => window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${nextRoute}`);
+  replaceRoute(route);
+  if (hasError) return { route, error: callback.error };
+  if (!authStatus().connected) {
+    replaceRoute("/login");
+    return { route: "/login", error: "A autenticação online não está configurada." };
+  }
+
+  const session = {
+    access_token: callback.accessToken,
+    refresh_token: callback.refreshToken,
+    expires_in: callback.expiresIn,
+    token_type: "bearer",
+  };
+  saveSession(session);
+  try {
+    const user = await authRequest("user", { method: "GET", authenticated: true });
+    saveSession({ ...session, user });
+    return { route, error: null };
+  } catch {
+    saveSession(null);
+    replaceRoute("/login");
+    return { route: "/login", error: "Não foi possível validar o link. Solicite uma nova confirmação e tente novamente." };
+  }
 }
 
 export function getLocalProfile() {

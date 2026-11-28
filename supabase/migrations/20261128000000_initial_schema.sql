@@ -110,6 +110,23 @@ $$;
 revoke all on function public.eh_admin() from public;
 grant execute on function public.eh_admin() to anon, authenticated;
 
+create or replace function public.tem_acesso_modulo(p_modulo_id text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select exists (
+    select 1 from public.perfis_alunos p
+    where p.id = (select auth.uid())
+      and (p.plano_completo or p_modulo_id = any(p.modulos_liberados))
+  );
+$$;
+
+revoke all on function public.tem_acesso_modulo(text) from public;
+grant execute on function public.tem_acesso_modulo(text) to anon, authenticated;
+
 create or replace function public.criar_perfil_aluno()
 returns trigger
 language plpgsql
@@ -173,11 +190,7 @@ create policy modulos_read_accessible on public.modulos
     ativo and (
       gratuito
       or (select public.eh_admin())
-      or exists (
-        select 1 from public.perfis_alunos p
-        where p.id = (select auth.uid())
-          and (p.plano_completo or id = any(p.modulos_liberados))
-      )
+      or (select public.tem_acesso_modulo(public.modulos.id))
     )
   );
 
@@ -189,11 +202,7 @@ create policy aulas_read_accessible on public.aulas_conteudo
       where m.id = modulo_id and m.ativo and (
         m.gratuito
         or (select public.eh_admin())
-        or exists (
-          select 1 from public.perfis_alunos p
-          where p.id = (select auth.uid())
-            and (p.plano_completo or m.id = any(p.modulos_liberados))
-        )
+        or (select public.tem_acesso_modulo(m.id))
       )
     )
   );

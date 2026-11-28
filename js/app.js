@@ -1,6 +1,6 @@
 import { APP_CONFIG } from "./config.js";
 import { courseModules, findLesson, findModule, getCourseModules, setCourseModules, allLessons, validateCourse } from "./course-data.js";
-import { getLocalProfile, updateLocalProfile, authStatus, signIn, signUp, requestPasswordRecovery, updatePassword, signOut, getAuthSession } from "./auth.js";
+import { getLocalProfile, updateLocalProfile, authStatus, signIn, signUp, requestPasswordRecovery, updatePassword, signOut, getAuthSession, completeAuthCallback } from "./auth.js";
 import { getLessonProgress, getOverallProgress, getProgress, saveLessonProgress } from "./state.js";
 import { storage, preferences } from "./storage.js";
 import { parseRoute, navigate, routeHref } from "./router.js";
@@ -179,10 +179,10 @@ function renderProfile() {
 
 function renderAuthPage(page) {
   const labels = {
-    login: ["Entrar", "A autenticação online ainda não está configurada."],
-    cadastro: ["Criar conta", "O cadastro online será habilitado quando houver um projeto Supabase configurado."],
-    "recuperar-senha": ["Recuperar acesso", "A recuperação de conta requer Supabase Auth configurado."],
-    "redefinir-senha": ["Redefinir senha", "Use o fluxo seguro de recuperação quando o Supabase Auth estiver configurado."],
+    login: ["Entrar", "Use sua conta para sincronizar o progresso entre dispositivos."],
+    cadastro: ["Criar conta", "Crie uma conta para guardar seu progresso online."],
+    "recuperar-senha": ["Recuperar acesso", "Informe seu e-mail para receber um link seguro."],
+    "redefinir-senha": ["Redefinir senha", "Escolha uma nova senha para sua conta."],
   };
   const [title, message] = labels[page] ?? labels.login;
   const configured = authStatus().connected;
@@ -192,7 +192,7 @@ function renderAuthPage(page) {
       ${page !== "redefinir-senha" ? `<label class="form-field">E-mail<input name="email" type="email" required autocomplete="email"></label>` : ""}
       ${page === "redefinir-senha" || page === "login" || page === "cadastro" ? `<label class="form-field">${page === "redefinir-senha" ? "Nova senha" : "Senha"}<input name="password" type="password" required minlength="8" autocomplete="${page === "login" ? "current-password" : "new-password"}"></label>` : ""}
       <button class="button button-primary" type="submit">${escapeHtml(title)}</button>
-      ${page === "login" ? `<a href="#/recuperar-senha">Esqueci minha senha</a>` : ""}
+      ${page === "login" ? `<a href="#/recuperar-senha">Esqueci minha senha</a><a href="#/cadastro">Criar conta</a>` : `<a href="#/login">Voltar para entrar</a>`}
     </form>` : `<div class="alert-box" role="status">${escapeHtml(message)} Configure somente URL e chave anon pública em <code>js/public-config.js</code>. Nunca use service role no navegador.</div>`;
   return `<section class="auth-panel card"><p class="eyebrow">CONTA ONLINE</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p>${form}<p id="auth-feedback" role="status" aria-live="polite"></p><a class="button button-outline" href="#/perfil">Continuar com perfil local</a><p class="muted">Aulas gratuitas e progresso local continuam disponíveis sem conta.</p></section>`;
 }
@@ -854,7 +854,11 @@ storage.get("course-content").then((saved) => {
     if (problems.length) throw new Error(problems.join(" "));
     setCourseModules(saved);
   }
-}).catch((error) => console.warn("O conteúdo local salvo não pôde ser carregado; usando a versão incluída.", error)).then(hydrateRemoteProgress).catch((error) => console.warn("O progresso local continua disponível.", error)).finally(renderRoute);
+}).catch((error) => console.warn("O conteúdo local salvo não pôde ser carregado; usando a versão incluída.", error)).then(async () => {
+  const callback = await completeAuthCallback();
+  if (callback?.error) toast(callback.error);
+  return hydrateRemoteProgress();
+}).catch((error) => console.warn("O progresso local continua disponível.", error)).finally(renderRoute);
 registerOfflineSupport((registration) => {
   appState.serviceWorkerRegistration = registration;
   const updateButton = document.querySelector("#sw-update-button");

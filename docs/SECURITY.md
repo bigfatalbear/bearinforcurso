@@ -3,7 +3,7 @@
 ## O que está implementado
 
 - A aplicação não contém senhas, service-role key, webhook secret ou token administrativo.
-- A configuração pública Supabase nasce vazia; só URL e chave anon são apropriadas para o frontend.
+- O frontend contém somente a URL e a chave Supabase publishable; acesso a dados é delimitado por RLS.
 - Migrations habilitam RLS e limitam atualizações de perfil a colunas permitidas. Cliente não pode alterar `is_admin`, plano, módulos liberados, preços ou pedidos.
 - Pedidos e logs não têm grants de escrita para `anon`/`authenticated`; alterações sensíveis são server-only.
 - Conteúdo local/importado é validado e escapado. A importação limita o JSON a 2 MB.
@@ -24,7 +24,7 @@
 
 ## Funcionalidades deliberadamente desativadas
 
-Supabase Auth e sincronização remota permanecem sem projeto configurado. InfinitePay, checkout, confirmação de webhook, upload e IA estão desativados. A rota `#/admin` é um editor local de rascunho, não um painel administrativo seguro para publicar em produção.
+Supabase Auth e sincronização remota estão configurados; e-mail exige confirmação pela configuração padrão do projeto. InfinitePay, checkout, confirmação de webhook, upload e IA estão desativados. A rota `#/admin` é um editor local de rascunho, não um painel administrativo seguro para publicar em produção.
 
 ## Reporte de incidentes
 

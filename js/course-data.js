@@ -6,7 +6,7 @@ export const courseModules = [
     shortDescription: "Conheça os recursos essenciais do computador e ganhe confiança.",
     description: "Uma trilha prática para organizar seu espaço digital, usar atalhos e navegar com segurança.",
     free: true,
-    demoPrice: null,
+    priceCents: null,
     active: true,
     lessons: [
       {
@@ -140,7 +140,7 @@ export const courseModules = [
     shortDescription: "Pesquise melhor e organize o trabalho no navegador.",
     description: "Aprenda a pesquisar, organizar abas e colaborar com ferramentas digitais.",
     free: false,
-    demoPrice: 1990,
+    priceCents: 990,
     active: true,
     lessons: [
       { id: "aula-pesquisa-eficiente", title: "Pesquisas que encontram respostas", subtitle: "Palavras-chave e fontes", objective: "Refinar uma busca e comparar fontes.", durationMinutes: 7, cards: [{ type: "opening", title: "Comece pela pergunta", text: "Uma pergunta clara ajuda a escolher termos úteis para pesquisar." }, { type: "challenge", title: "Compare duas fontes", text: "Pesquise um tema e confira autoria, data e referências antes de confiar em uma resposta." }, { type: "conclusion", title: "Pesquisar também é avaliar", text: "Compare informações antes de tomar decisões importantes." }] },
@@ -154,7 +154,7 @@ export const courseModules = [
     shortDescription: "Crie documentos claros e compartilhe com cuidado.",
     description: "Formatação, colaboração online e boas práticas para seus documentos.",
     free: false,
-    demoPrice: 2490,
+    priceCents: 1290,
     active: true,
     lessons: [
       { id: "aula-documentos-claros", title: "Documentos fáceis de ler", subtitle: "Estrutura antes da decoração", objective: "Usar títulos e listas para organizar ideias.", durationMinutes: 6, cards: [{ type: "opening", title: "Uma boa estrutura orienta", text: "Títulos claros ajudam quem lê a encontrar as informações." }, { type: "challenge", title: "Organize uma ideia", text: "Escreva um título, dois subtítulos e uma lista curta para explicar um plano." }, { type: "conclusion", title: "Clareza é cuidado", text: "Pequenos ajustes tornam um documento mais acessível." }] },
@@ -168,7 +168,7 @@ export const courseModules = [
     shortDescription: "Entenda conceitos básicos para explorar mais longe.",
     description: "Conceitos de sistema operacional, nuvem, privacidade e manutenção.",
     free: false,
-    demoPrice: 2990,
+    priceCents: 1490,
     active: true,
     lessons: [
       { id: "aula-nuvem", title: "O que significa guardar na nuvem?", subtitle: "Arquivos em serviços online", objective: "Entender vantagens e cuidados com armazenamento remoto.", durationMinutes: 7, cards: [{ type: "opening", title: "Seus arquivos podem viajar", text: "Serviços em nuvem guardam dados em servidores acessíveis pela internet." }, { type: "explanation", title: "Sincronizar não é o mesmo que fazer backup", text: "Exclusões e alterações podem sincronizar também. Uma cópia independente ajuda a recuperar dados." }, { type: "conclusion", title: "Escolha com intenção", text: "Entenda as permissões e mantenha cópias importantes." }] },
@@ -246,7 +246,7 @@ export function validateCourse(modules) {
   const problems = [];
   const moduleIds = new Set();
   const lessonIds = new Set();
-  const moduleKeys = new Set(["id", "order", "title", "shortDescription", "description", "free", "demoPrice", "active", "coverUrl", "lessons"]);
+  const moduleKeys = new Set(["id", "order", "title", "shortDescription", "description", "free", "priceCents", "demoPrice", "active", "coverUrl", "lessons"]);
   for (const module of modules) {
     if (!module || typeof module.id !== "string" || !/^[a-z0-9_-]+$/i.test(module.id)) {
       problems.push("Cada módulo precisa de um identificador simples e válido.");
@@ -256,7 +256,8 @@ export function validateCourse(modules) {
     moduleIds.add(module.id);
     for (const key of Object.keys(module)) if (!moduleKeys.has(key)) problems.push(`Módulo "${module.id}": campo não permitido: ${key}.`);
     if (typeof module.title !== "string" || !module.title.trim()) problems.push(`O módulo "${module.id}" precisa de um título.`);
-    if (module.demoPrice !== undefined && module.demoPrice !== null && (!Number.isInteger(module.demoPrice) || module.demoPrice < 0)) problems.push(`O módulo "${module.id}" tem preço demonstrativo inválido.`);
+    if (module.priceCents !== undefined && module.priceCents !== null && (!Number.isInteger(module.priceCents) || module.priceCents < 0)) problems.push(`O módulo "${module.id}" tem preço inválido.`);
+    if (module.demoPrice !== undefined && module.demoPrice !== null && (!Number.isInteger(module.demoPrice) || module.demoPrice < 0)) problems.push(`O módulo "${module.id}" tem preço antigo inválido.`);
     if (!Array.isArray(module.lessons) || !module.lessons.length) problems.push(`O módulo "${module.id}" precisa conter aulas.`);
     for (const lesson of (Array.isArray(module.lessons) ? module.lessons : [])) {
       if (lessonIds.has(lesson.id)) problems.push(`O identificador da aula "${lesson.id}" está duplicado.`);

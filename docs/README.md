@@ -50,7 +50,9 @@ Use um servidor HTTP local (`npm start`) ou GitHub Pages; o service worker não 
 
 ## Pagamentos
 
-O modal de apoio exibe um QR local gerado do payload PIX fornecido, sem API externa. Os preços de módulos pagos são exemplos visuais. O checkout e o webhook InfinitePay estão desativados; não há criação de pedido, confirmação ou liberação por retorno do navegador. Para ativar a integração, confirme a política comercial, handle e contrato de API oficial, configure secrets em Supabase Edge Functions e complete validação criptográfica/idempotente do webhook antes de alterar as flags.
+O modal de apoio exibe um QR local gerado do payload PIX fornecido, sem API externa. O checkout InfinitePay cria pedidos com preço lido no servidor e só libera acesso após confirmar cada notificação no endpoint oficial `/payment_check`; os parâmetros de retorno do navegador não são prova de pagamento. A integração permanece desativada até ativar o Checkout Integrado e cadastrar `INFINITEPAY_HANDLE` e `INFINITEPAY_API_KEY` como secrets das Edge Functions. A API key é necessária aqui para links de uso único e expiração. O webhook InfinitePay não tem assinatura, portanto a verificação remota e a atualização idempotente são obrigatórias.
+
+Preços iniciais sugeridos: R$ 9,90 no módulo 2, R$ 12,90 no módulo 3 e R$ 14,90 no módulo 4, em pagamento único com acesso permanente. O preço definitivo sempre vem de `public.modulos.preco_centavos` e pode ser alterado no SQL Editor do Supabase. O conteúdo atual também está no repositório público; o bloqueio da interface não impede que alguém leia os arquivos-fonte.
 
 ## GitHub Pages
 

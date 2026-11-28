@@ -74,7 +74,7 @@ for (const directory of expectedPaths) {
 const config = await readFile(resolve(root, "js/public-config.js"), "utf8").catch(() => "");
 if (/supabaseUrl:\s*["'][^"']+["']|supabaseAnonKey:\s*["'][^"']+["']/.test(config)) warnings.push({ file: "js/public-config.js", reason: "Configuração pública Supabase preenchida; confirme que não contém credenciais privadas." });
 else warnings.push({ file: "js/public-config.js", reason: "Supabase não configurado; autenticação remota e sincronização não ficam disponíveis." });
-warnings.push({ file: "js/config.js", reason: "InfinitePay e checkout real permanecem desativados até integração e credenciais server-side." });
+warnings.push({ file: "js/config.js", reason: "InfinitePay permanece desativada até habilitar Checkout Integrado, configurar a API Key server-side e ativar a flag de pagamento." });
 warnings.push({ file: ".env.example", reason: "Configure os serviços externos e provisionamento admin antes de produção." });
 
 const sw = await readFile(resolve(root, "sw.js"), "utf8").catch(() => "");

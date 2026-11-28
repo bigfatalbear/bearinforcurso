@@ -12,11 +12,28 @@ test("database migration protects profile role, entitlements, prices and orders"
   assert.match(migration, /create trigger criar_perfil_apos_cadastro/i);
 });
 
-test("InfinitePay checkout and webhook fail closed while disabled or unverified", async () => {
+test("InfinitePay checkout uses server prices and fails closed while disabled", async () => {
   const checkout = await readFile(new URL("../../supabase/functions/criar-checkout-infinitepay/index.ts", import.meta.url), "utf8");
-  const webhook = await readFile(new URL("../../supabase/functions/webhook-infinitepay/index.ts", import.meta.url), "utf8");
+  const config = await readFile(new URL("../../js/config.js", import.meta.url), "utf8");
   assert.match(checkout, /INFINITEPAY_ENABLED.*!== "true"/);
-  assert.match(checkout, /select\("id, preco_centavos, gratuito, ativo"\)/);
-  assert.match(webhook, /INFINITEPAY_WEBHOOK_VERIFIED.*!== "true"/);
-  assert.doesNotMatch(webhook, /update\("perfis_alunos"\)|plano_completo\s*=/);
+  assert.match(checkout, /INFINITEPAY_API_KEY/);
+  assert.match(checkout, /select\("id, titulo, preco_centavos, gratuito, ativo"\)/);
+  assert.match(checkout, /price: item\.preco_centavos/);
+  assert.match(checkout, /single_payment: true/);
+  assert.match(checkout, /valid_until:/);
+  assert.doesNotMatch(checkout, /body\.price|body\.amount|price:\s*body\./);
+  assert.match(checkout, /https:\/\/api\.checkout\.infinitepay\.io\/links/);
+  assert.match(config, /payments: false/);
+});
+
+test("InfinitePay webhook verifies payment with provider and grants access atomically", async () => {
+  const webhook = await readFile(new URL("../../supabase/functions/webhook-infinitepay/index.ts", import.meta.url), "utf8");
+  const migration = await readFile(new URL("../../supabase/migrations/20261128120000_infinitepay_checkout.sql", import.meta.url), "utf8");
+  assert.match(webhook, /https:\/\/api\.checkout\.infinitepay\.io\/payment_check/);
+  assert.match(webhook, /verification\.success !== true \|\| verification\.paid !== true/);
+  assert.match(webhook, /verification\.amount !== order\.valor_centavos/);
+  assert.match(webhook, /rpc\("confirmar_pedido_infinitepay"/);
+  assert.match(migration, /for update/i);
+  assert.match(migration, /grant execute on function public\.confirmar_pedido_infinitepay[\s\S]*to service_role/i);
+  assert.doesNotMatch(migration, /grant execute on function public\.confirmar_pedido_infinitepay[^;]*to anon/i);
 });

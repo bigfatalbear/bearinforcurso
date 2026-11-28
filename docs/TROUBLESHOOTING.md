@@ -14,7 +14,7 @@ O MVP guarda dados no IndexedDB do navegador atual. Limpar os dados do site remo
 
 ### Módulos pagos aparecem bloqueados
 
-Isso é intencional: os preços são exemplos e o checkout não foi habilitado. O módulo 1 é gratuito; não é possível liberar módulos pagos no cliente.
+O checkout ainda está desativado até que o Checkout Integrado seja habilitado na conta InfinitePay e `INFINITEPAY_HANDLE`, `INFINITEPAY_API_KEY` e `INFINITEPAY_ENABLED` estejam nos secrets das Edge Functions. O módulo 1 é gratuito; os módulos 2–4 usam preços editáveis em `public.modulos.preco_centavos`. Não conceda acesso manual pelo cliente.
 
 ### O modo offline não aparece
 

@@ -8,6 +8,7 @@ const KNOWN_STATIC_ROUTES = new Set([
   "/cadastro",
   "/recuperar-senha",
   "/redefinir-senha",
+  "/pagamento-retorno",
   "/admin",
   "/sobre",
 ]);

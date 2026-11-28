@@ -8,10 +8,10 @@ import { renderLessonCard, getCardCount } from "./lesson-engine.js";
 import { copyPixCode, openSupportModal, closeModal, handleModalBackdrop } from "./payments.js";
 import { registerOfflineSupport, updateConnectionBanner, applyServiceWorkerUpdate } from "./offline.js";
 import { escapeHtml, toast, renderProgress, setPageTitle } from "./ui/dom.js";
-import { loadRemoteProgress, saveRemoteProgress } from "./supabase.js";
+import { createCheckoutLink, loadPublicCatalogPrices, loadRemoteEntitlements, loadRemoteProgress, saveRemoteProgress } from "./supabase.js";
 
 const main = document.querySelector("#main-content");
-const appState = { lessonId: null, cardIndex: 0, serviceWorkerRegistration: null, installPrompt: null };
+const appState = { lessonId: null, cardIndex: 0, serviceWorkerRegistration: null, installPrompt: null, entitlements: { fullCourse: false, modules: [] }, catalogPrices: {} };
 let adminPreviewId = null;
 let adminHotspotCardIndex = 0;
 let adminHotspotIndex = 0;
@@ -22,7 +22,11 @@ let progressSyncTimer = null;
 let syncWarningShown = false;
 
 function moduleAccessible(module) {
-  return Boolean(module.free);
+  return Boolean(module.free || appState.entitlements.fullCourse || appState.entitlements.modules.includes(module.id));
+}
+
+function modulePrice(module) {
+  return appState.catalogPrices[module.id]?.priceCents ?? module.priceCents ?? module.demoPrice ?? 0;
 }
 
 function getLastLesson(progress) {
@@ -38,12 +42,13 @@ function renderModuleCard(module, progress) {
   const accessible = moduleAccessible(module);
   const lessons = module.lessons.map(({ id }) => progress.lessons[id]).filter(Boolean);
   const percent = lessons.length ? Math.round(lessons.reduce((sum, item) => sum + (item.percent ?? 0), 0) / module.lessons.length) : 0;
-  const price = module.free ? "Gratuito" : module.demoPrice ? `Exemplo de preço: R$ ${(module.demoPrice / 100).toFixed(2).replace(".", ",")}` : "Preço não definido";
+  const priceCents = modulePrice(module);
+  const price = module.free ? "Gratuito" : priceCents ? `R$ ${(priceCents / 100).toFixed(2).replace(".", ",")}` : "Preço indisponível";
   return `<article class="module-card">
     <div class="module-meta"><span class="badge">${String(module.order).padStart(2, "0")}</span><span class="badge ${accessible ? "badge-free" : "badge-locked"}">${accessible ? "Acesso aberto" : "Prévia"}</span></div>
     <h3>${escapeHtml(module.title)}</h3>
     <p>${escapeHtml(module.shortDescription)}</p>
-    <p class="muted">${escapeHtml(price)}${!accessible ? " · valor ilustrativo, não comercial" : ""}</p>
+    <p class="muted">${escapeHtml(price)}${!accessible ? " · pagamento único" : ""}</p>
     ${renderProgress(percent, `Progresso em ${module.title}`)}
     <div class="progress-summary"><span>${module.lessons.length} aulas</span><span>${percent}%</span></div>
     <a class="button ${accessible ? "button-primary" : "button-outline"}" href="${routeHref(`/modulo/${encodeURIComponent(module.id)}`)}">${accessible ? "Explorar trilha" : "Ver prévia"}</a>
@@ -93,7 +98,7 @@ async function renderCourse() {
   const progress = await getProgress();
   setPageTitle("Trilhas");
   return `<header class="page-heading"><p class="eyebrow">BIBLIOTECA DE CONTEÚDOS</p><h1>Trilhas de informática</h1><p>Conteúdo prático para diferentes níveis. A primeira trilha está aberta gratuitamente.</p></header>
-  <div class="price-notice" role="note">Os valores exibidos em trilhas fechadas são exemplos de interface e não representam uma oferta comercial.</div>
+  <div class="price-notice" role="note">Os preços são valores iniciais sugeridos e podem ser alterados no catálogo do Supabase. Checkout sujeito à habilitação da conta InfinitePay.</div>
   <div class="section card-grid">${getCourseModules().map((module) => renderModuleCard(module, progress)).join("")}</div>`;
 }
 
@@ -102,6 +107,7 @@ async function renderModule(moduleId) {
   if (!module) return renderNotFound();
   const progress = await getProgress();
   const accessible = moduleAccessible(module);
+  const priceCents = modulePrice(module);
   setPageTitle(module.title);
   const lessonItems = module.lessons.map((lesson) => {
     const saved = progress.lessons[lesson.id];
@@ -110,8 +116,8 @@ async function renderModule(moduleId) {
   }).join("");
   return `<a class="back-link" href="#/curso">← Todas as trilhas</a>
     <header class="page-heading"><p class="eyebrow">TRILHA ${String(module.order).padStart(2, "0")}</p><h1>${escapeHtml(module.title)}</h1><p>${escapeHtml(module.description)}</p></header>
-    <section class="module-detail-grid"><div class="card"><h2>Sobre esta trilha</h2><p>${escapeHtml(module.shortDescription)}</p><span class="badge ${accessible ? "badge-free" : "badge-locked"}">${accessible ? "Gratuita" : "Prévia aberta"}</span></div>
-    ${accessible ? "" : `<aside class="card purchase-card"><p class="eyebrow">EXEMPLO / MOCK</p><h2>Conteúdo em prévia</h2><p>${module.demoPrice ? `Exemplo de preço: R$ ${(module.demoPrice / 100).toFixed(2).replace(".", ",")}. ` : "Preço comercial não definido. "}Valor ilustrativo, sem oferta nem checkout ativo.</p><button class="button button-outline" type="button" data-action="payment-info">Como funciona o acesso?</button></aside>`}</section>
+    <section class="module-detail-grid"><div class="card"><h2>Sobre esta trilha</h2><p>${escapeHtml(module.shortDescription)}</p><span class="badge ${accessible ? "badge-free" : "badge-locked"}">${module.free ? "Gratuita" : accessible ? "Acesso liberado" : "Prévia aberta"}</span></div>
+    ${accessible ? "" : `<aside class="card purchase-card"><p class="eyebrow">ACESSO PAGO</p><h2>Continue aprendendo</h2><p>${priceCents ? `Acesso permanente por R$ ${(priceCents / 100).toFixed(2).replace(".", ",")} em pagamento único.` : "O preço não está disponível agora."} O checkout usa a InfinitePay; a liberação acontece após confirmação no servidor.</p>${APP_CONFIG.features.payments ? `<button class="button button-primary" type="button" data-action="buy-module" data-module-id="${escapeHtml(module.id)}">Comprar acesso</button>` : `<button class="button button-outline" type="button" disabled>Checkout em configuração</button>`}${!getAuthSession()?.access_token ? `<p><a href="${routeHref("/login")}">Entre na sua conta</a> antes de comprar.</p>` : ""}</aside>`}</section>
     <section class="section"><h2>Aulas desta trilha</h2><ol class="lesson-list">${lessonItems}</ol></section>`;
 }
 
@@ -121,7 +127,7 @@ async function renderLesson(lessonId) {
   const { lesson, module } = found;
   if (!moduleAccessible(module)) {
     setPageTitle("Acesso à trilha");
-    return `<section class="locked-state card"><p class="eyebrow">PRÉVIA</p><h1>Esta aula faz parte de uma trilha demonstrativa</h1><p>O conteúdo pago não é liberado por este app local. Os preços são exemplos e nenhuma compra está habilitada.</p><a class="button button-primary" href="${routeHref(`/modulo/${encodeURIComponent(module.id)}`)}">Voltar à prévia</a></section>`;
+    return `<section class="locked-state card"><p class="eyebrow">ACESSO PAGO</p><h1>Esta aula faz parte de uma trilha paga</h1><p>O acesso é liberado após confirmação do pagamento pelo servidor.</p><a class="button button-primary" href="${routeHref(`/modulo/${encodeURIComponent(module.id)}`)}">Ver opções da trilha</a></section>`;
   }
   const saved = await getLessonProgress(lesson.id);
   if (appState.lessonId !== lesson.id) {
@@ -368,6 +374,7 @@ async function renderRoute() {
       cadastro: () => renderAuthPage("cadastro"),
       "recuperar-senha": () => renderAuthPage("recuperar-senha"),
       "redefinir-senha": () => renderAuthPage("redefinir-senha"),
+      "pagamento-retorno": renderPaymentReturn,
       admin: renderAdmin,
       sobre: renderAbout,
     }[route.name] ?? renderNotFound)();
@@ -384,6 +391,18 @@ async function renderRoute() {
     console.error("Falha ao renderizar a página.", error);
     main.innerHTML = `<section class="card" role="alert"><h1>Não foi possível carregar esta página</h1><p>Seu progresso salvo continua neste dispositivo. Tente novamente ou volte ao início.</p><button class="button button-primary" data-action="retry">Tentar novamente</button><a class="button button-outline" href="#/inicio">Voltar ao início</a></section>`;
   }
+}
+
+async function renderPaymentReturn() {
+  await hydrateRemoteEntitlements();
+  setPageTitle("Retorno do pagamento");
+  const pendingModuleId = sessionStorage.getItem("bearinforcurso:pending-checkout-module");
+  const pendingModule = pendingModuleId ? findModule(pendingModuleId) : null;
+  if (pendingModule && moduleAccessible(pendingModule)) {
+    sessionStorage.removeItem("bearinforcurso:pending-checkout-module");
+    return `<section class="card"><p class="eyebrow">INFINITEPAY</p><h1>Pagamento confirmado</h1><p>O acesso à trilha ${escapeHtml(pendingModule.title)} foi liberado pela confirmação do servidor.</p><a class="button button-primary" href="${routeHref(`/modulo/${encodeURIComponent(pendingModule.id)}`)}">Abrir trilha</a></section>`;
+  }
+  return `<section class="card"><p class="eyebrow">INFINITEPAY</p><h1>Estamos confirmando seu pagamento</h1><p>A confirmação é feita diretamente com a InfinitePay; os parâmetros de retorno do navegador não liberam conteúdo. Atualize esta página em instantes para consultar seu acesso.</p><button class="button button-primary" type="button" data-action="refresh-entitlements">Atualizar acesso</button><a class="button button-outline" href="${routeHref("/curso")}">Voltar às trilhas</a></section>`;
 }
 
 function setAdminFeedback(message) {
@@ -466,6 +485,28 @@ async function hydrateRemoteProgress() {
   }
 }
 
+async function hydrateRemoteCatalog() {
+  if (!authStatus().connected) return;
+  try {
+    appState.catalogPrices = await loadPublicCatalogPrices();
+  } catch (error) {
+    console.warn("Não foi possível atualizar o catálogo remoto.", error);
+  }
+}
+
+async function hydrateRemoteEntitlements() {
+  if (!authStatus().connected || !getAuthSession()?.access_token) {
+    appState.entitlements = { fullCourse: false, modules: [] };
+    return;
+  }
+  try {
+    appState.entitlements = await loadRemoteEntitlements();
+  } catch (error) {
+    console.warn("Não foi possível atualizar os acessos da conta.", error);
+    appState.entitlements = { fullCourse: false, modules: [] };
+  }
+}
+
 function saveProfileFromForm(form) {
   const values = new FormData(form);
   updateLocalProfile({ name: values.get("name"), level: values.get("level") });
@@ -537,7 +578,7 @@ async function handleAdminAction(action) {
     const id = `modulo_${slugify(title).replace(/-/g, "_")}`;
     if (!title) throw new Error("Informe o título do módulo.");
     if (modules.some((item) => item.id === id)) throw new Error("Já existe um módulo com esse nome.");
-    modules.push({ id, order: modules.length + 1, title, shortDescription: "Rascunho local.", description: "Conteúdo em edição.", free: false, demoPrice: null, active: false, lessons: [{ id: `aula-${slugify(title) || "rascunho"}`, title: "Primeira aula", subtitle: "Rascunho", objective: "Defina o objetivo de aprendizagem.", durationMinutes: 5, cards: [{ type: "opening", title: "Abertura", text: "Apresente o tema da aula." }, { type: "conclusion", title: "Conclusão", text: "Resuma o aprendizado." }] }] });
+    modules.push({ id, order: modules.length + 1, title, shortDescription: "Rascunho local.", description: "Conteúdo em edição.", free: false, priceCents: null, active: false, lessons: [{ id: `aula-${slugify(title) || "rascunho"}`, title: "Primeira aula", subtitle: "Rascunho", objective: "Defina o objetivo de aprendizagem.", durationMinutes: 5, cards: [{ type: "opening", title: "Abertura", text: "Apresente o tema da aula." }, { type: "conclusion", title: "Conclusão", text: "Resuma o aprendizado." }] }] });
     await persistCourse(modules);
     setAdminFeedback("Módulo e aula de rascunho criados neste dispositivo.");
     return renderRoute();
@@ -568,9 +609,29 @@ async function handleAction(event) {
       case "complete-lesson": await completeLesson(); break;
       case "retry": await renderRoute(); break;
       case "skip-onboarding": preferences.set("onboardingSkipped", true); toast("Tudo bem: você pode personalizar depois."); await renderRoute(); break;
-      case "payment-info": toast("Checkout indisponível: os preços são exemplos e não há provedor configurado."); break;
+      case "payment-info": toast("Os pagamentos são confirmados no servidor antes da liberação do acesso."); break;
+      case "buy-module": {
+        if (!getAuthSession()?.access_token) {
+          navigate("/login");
+          throw new Error("Entre na sua conta antes de comprar.");
+        }
+        button.disabled = true;
+        try {
+          const checkoutUrl = await createCheckoutLink(button.dataset.moduleId);
+          sessionStorage.setItem("bearinforcurso:pending-checkout-module", button.dataset.moduleId);
+          window.location.assign(checkoutUrl);
+        } catch (error) {
+          button.disabled = false;
+          throw error;
+        }
+        break;
+      }
+      case "refresh-entitlements":
+        await hydrateRemoteEntitlements();
+        await renderRoute();
+        break;
       case "clear-profile": updateLocalProfile({ name: "", level: "" }); toast("Perfil local removido."); await renderRoute(); break;
-      case "sign-out": await signOut(); toast("Você saiu da conta online."); await renderRoute(); break;
+      case "sign-out": await signOut(); appState.entitlements = { fullCourse: false, modules: [] }; toast("Você saiu da conta online."); await renderRoute(); break;
       case "hotspot": {
         const feedback = document.querySelector("#hotspot-feedback");
         if (feedback) feedback.textContent = `${button.dataset.hotspotTitle}: ${button.dataset.hotspotText}`;
@@ -681,6 +742,8 @@ document.addEventListener("submit", (event) => {
           : "Operação concluída.";
       if (action === "login") {
         await hydrateRemoteProgress();
+        await hydrateRemoteEntitlements();
+        await hydrateRemoteCatalog();
         navigate("/perfil");
       }
     }).catch((error) => {
@@ -857,7 +920,8 @@ storage.get("course-content").then((saved) => {
 }).catch((error) => console.warn("O conteúdo local salvo não pôde ser carregado; usando a versão incluída.", error)).then(async () => {
   const callback = await completeAuthCallback();
   if (callback?.error) toast(callback.error);
-  return hydrateRemoteProgress();
+  await hydrateRemoteProgress();
+  await Promise.all([hydrateRemoteCatalog(), hydrateRemoteEntitlements()]);
 }).catch((error) => console.warn("O progresso local continua disponível.", error)).finally(renderRoute);
 registerOfflineSupport((registration) => {
   appState.serviceWorkerRegistration = registration;

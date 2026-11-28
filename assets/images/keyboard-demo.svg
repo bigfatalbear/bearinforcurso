@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title description">
+  <title id="title">Ilustração de um teclado de computador</title>
+  <desc id="description">Teclas em linhas; Ctrl, Windows e Shift ficam em destaque na fileira inferior.</desc>
+  <rect x="18" y="24" width="684" height="252" rx="26" fill="#16243a" stroke="#71839b" stroke-width="4"/>
+  <g fill="#eaf0f8" stroke="#b7c5d5" stroke-width="2">
+    <rect x="42" y="48" width="50" height="40" rx="7"/><rect x="104" y="48" width="50" height="40" rx="7"/><rect x="166" y="48" width="50" height="40" rx="7"/><rect x="228" y="48" width="50" height="40" rx="7"/><rect x="290" y="48" width="50" height="40" rx="7"/><rect x="352" y="48" width="50" height="40" rx="7"/><rect x="414" y="48" width="50" height="40" rx="7"/><rect x="476" y="48" width="50" height="40" rx="7"/><rect x="538" y="48" width="50" height="40" rx="7"/><rect x="600" y="48" width="74" height="40" rx="7"/>
+    <rect x="42" y="102" width="62" height="40" rx="7"/><rect x="116" y="102" width="50" height="40" rx="7"/><rect x="178" y="102" width="50" height="40" rx="7"/><rect x="240" y="102" width="50" height="40" rx="7"/><rect x="302" y="102" width="50" height="40" rx="7"/><rect x="364" y="102" width="50" height="40" rx="7"/><rect x="426" y="102" width="50" height="40" rx="7"/><rect x="488" y="102" width="50" height="40" rx="7"/><rect x="550" y="102" width="50" height="40" rx="7"/><rect x="612" y="102" width="62" height="40" rx="7"/>
+    <rect x="42" y="156" width="80" height="40" rx="7"/><rect x="134" y="156" width="50" height="40" rx="7"/><rect x="196" y="156" width="50" height="40" rx="7"/><rect x="258" y="156" width="50" height="40" rx="7"/><rect x="320" y="156" width="50" height="40" rx="7"/><rect x="382" y="156" width="50" height="40" rx="7"/><rect x="444" y="156" width="50" height="40" rx="7"/><rect x="506" y="156" width="50" height="40" rx="7"/><rect x="568" y="156" width="106" height="40" rx="7"/>
+    <rect x="42" y="210" width="122" height="44" rx="7" fill="#c7d2fe"/><rect x="174" y="210" width="86" height="44" rx="7"/><rect x="270" y="210" width="180" height="44" rx="7"/><rect x="460" y="210" width="86" height="44" rx="7" fill="#d1fae5"/><rect x="556" y="210" width="118" height="44" rx="7" fill="#c7d2fe"/>
+  </g>
+  <g fill="#27364c" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="103" y="237">Ctrl</text>
+    <text x="503" y="237">Win</text>
+    <text x="615" y="237">Shift</text>
+  </g>
+</svg>

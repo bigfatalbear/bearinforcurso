@@ -1,0 +1,18 @@
+{
+  "name": "bearinforcurso",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "description": "Curso interativo de informática para iniciantes.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check": "node scripts/diagnose.mjs",
+    "build": "node scripts/build.mjs",
+    "generate:pix-qr": "node scripts/generate-pix-qr.mjs",
+    "generate:seed": "node scripts/generate-seed.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

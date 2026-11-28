@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "BearInforCurso — informática na prática",
+  "short_name": "BearInforCurso",
+  "description": "Trilhas interativas de informática para aprender fazendo.",
+  "start_url": "./#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b2c",
+  "theme_color": "#101b2c",
+  "lang": "pt-BR",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continuar aprendendo",
+      "url": "./#/inicio"
+    },
+    {
+      "name": "Ver progresso",
+      "url": "./#/progresso"
+    }
+  ],
+  "x_bearinforcurso_owner_id": "2dfce9de-de4b-57ae-a291-a170c20195cd"
+}

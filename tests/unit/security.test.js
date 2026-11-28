@@ -41,7 +41,11 @@ test("InfinitePay webhook verifies payment with provider and grants access atomi
 test("global support link opens a prefilled WhatsApp chat", async () => {
   const html = await readFile(new URL("../../index.html", import.meta.url), "utf8");
   assert.ok(html.indexOf('class="whatsapp-support"') > html.indexOf("</main>"));
-  assert.match(html, /class="whatsapp-support"[\s\S]*?href="https:\/\/wa\.me\/5571999383974\?text=guerreiro%20eu%20tenho%20uma%20duvida%20sobre%20tal%20assunto"/);
+  const supportLink = html.match(/class="whatsapp-support"[\s\S]*?href="([^"]+)"/)?.[1];
+  assert.ok(supportLink);
+  const supportUrl = new URL(supportLink);
+  assert.equal(supportUrl.pathname, "/5571999383974");
+  assert.equal(supportUrl.searchParams.get("text"), "Olá, guerreiro! Sou aluno(a) do BearInforCurso e estou com uma dúvida sobre [assunto]. Minha dúvida é: [descreva aqui]. Pode me ajudar, por favor? Obrigado(a)!");
   assert.match(html, /aria-label="Falar com o suporte pelo WhatsApp"/);
   assert.match(html, /<span>Tirar dúvida no WhatsApp<\/span>/);
   assert.match(html, /target="_blank"[\s\S]*?rel="noopener noreferrer"/);

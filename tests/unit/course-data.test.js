@@ -9,7 +9,7 @@ test("course starts with four real modules and the first one is free", () => {
   assert.equal(courseModules[0].id, "modulo_1");
   assert.equal(courseModules[0].free, true);
   assert.ok(courseModules.slice(1).every((module) => module.free === false));
-  assert.deepEqual(courseModules.slice(1).map((module) => module.priceCents), [990, 1290, 1490]);
+  assert.deepEqual(courseModules.slice(1).map((module) => module.priceCents), [1990, 2490, 2990]);
 });
 
 test("first lesson includes the required interactive learning steps", () => {

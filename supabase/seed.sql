@@ -19,7 +19,7 @@ values ('modulo_1', 3, 'Navegação mais segura', 'Pausar, verificar, decidir', 
 on conflict (modulo_id, ordem) do update set titulo = excluded.titulo, subtitulo_gancho = excluded.subtitulo_gancho, objetivo = excluded.objetivo, roteiro_audio_tts = excluded.roteiro_audio_tts, duracao_estimada_segundos = excluded.duracao_estimada_segundos, cards_visuais = excluded.cards_visuais, ativo = excluded.ativo;
 
 insert into public.modulos (id, ordem, titulo, descricao_curta, descricao, preco_centavos, gratuito, ativo)
-values ('modulo_2', 2, 'Internet e produtividade', 'Pesquise melhor e organize o trabalho no navegador.', 'Aprenda a pesquisar, organizar abas e colaborar com ferramentas digitais.', 990, false, true)
+values ('modulo_2', 2, 'Internet e produtividade', 'Pesquise melhor e organize o trabalho no navegador.', 'Aprenda a pesquisar, organizar abas e colaborar com ferramentas digitais.', 1990, false, true)
 on conflict (id) do update set ordem = excluded.ordem, titulo = excluded.titulo, descricao_curta = excluded.descricao_curta, descricao = excluded.descricao, preco_centavos = excluded.preco_centavos, gratuito = excluded.gratuito, ativo = excluded.ativo;
 
 insert into public.aulas_conteudo (modulo_id, ordem, titulo, subtitulo_gancho, objetivo, roteiro_audio_tts, duracao_estimada_segundos, cards_visuais, ativo)
@@ -31,7 +31,7 @@ values ('modulo_2', 2, 'Abas e favoritos com intenção', 'Organize seu espaço 
 on conflict (modulo_id, ordem) do update set titulo = excluded.titulo, subtitulo_gancho = excluded.subtitulo_gancho, objetivo = excluded.objetivo, roteiro_audio_tts = excluded.roteiro_audio_tts, duracao_estimada_segundos = excluded.duracao_estimada_segundos, cards_visuais = excluded.cards_visuais, ativo = excluded.ativo;
 
 insert into public.modulos (id, ordem, titulo, descricao_curta, descricao, preco_centavos, gratuito, ativo)
-values ('modulo_3', 3, 'Documentos e colaboração', 'Crie documentos claros e compartilhe com cuidado.', 'Formatação, colaboração online e boas práticas para seus documentos.', 1290, false, true)
+values ('modulo_3', 3, 'Documentos e colaboração', 'Crie documentos claros e compartilhe com cuidado.', 'Formatação, colaboração online e boas práticas para seus documentos.', 2490, false, true)
 on conflict (id) do update set ordem = excluded.ordem, titulo = excluded.titulo, descricao_curta = excluded.descricao_curta, descricao = excluded.descricao, preco_centavos = excluded.preco_centavos, gratuito = excluded.gratuito, ativo = excluded.ativo;
 
 insert into public.aulas_conteudo (modulo_id, ordem, titulo, subtitulo_gancho, objetivo, roteiro_audio_tts, duracao_estimada_segundos, cards_visuais, ativo)
@@ -43,7 +43,7 @@ values ('modulo_3', 2, 'Compartilhe arquivos com cuidado', 'Acesso certo para a 
 on conflict (modulo_id, ordem) do update set titulo = excluded.titulo, subtitulo_gancho = excluded.subtitulo_gancho, objetivo = excluded.objetivo, roteiro_audio_tts = excluded.roteiro_audio_tts, duracao_estimada_segundos = excluded.duracao_estimada_segundos, cards_visuais = excluded.cards_visuais, ativo = excluded.ativo;
 
 insert into public.modulos (id, ordem, titulo, descricao_curta, descricao, preco_centavos, gratuito, ativo)
-values ('modulo_4', 4, 'Fundamentos de tecnologia', 'Entenda conceitos básicos para explorar mais longe.', 'Conceitos de sistema operacional, nuvem, privacidade e manutenção.', 1490, false, true)
+values ('modulo_4', 4, 'Fundamentos de tecnologia', 'Entenda conceitos básicos para explorar mais longe.', 'Conceitos de sistema operacional, nuvem, privacidade e manutenção.', 2990, false, true)
 on conflict (id) do update set ordem = excluded.ordem, titulo = excluded.titulo, descricao_curta = excluded.descricao_curta, descricao = excluded.descricao, preco_centavos = excluded.preco_centavos, gratuito = excluded.gratuito, ativo = excluded.ativo;
 
 insert into public.aulas_conteudo (modulo_id, ordem, titulo, subtitulo_gancho, objetivo, roteiro_audio_tts, duracao_estimada_segundos, cards_visuais, ativo)

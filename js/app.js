@@ -29,6 +29,10 @@ function modulePrice(module) {
   return appState.catalogPrices[module.id]?.priceCents ?? module.priceCents ?? module.demoPrice ?? 0;
 }
 
+function formatPrice(priceCents) {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(priceCents / 100);
+}
+
 function getLastLesson(progress) {
   const completedLessons = progress.lessons ?? {};
   const unfinished = allLessons()
@@ -43,12 +47,12 @@ function renderModuleCard(module, progress) {
   const lessons = module.lessons.map(({ id }) => progress.lessons[id]).filter(Boolean);
   const percent = lessons.length ? Math.round(lessons.reduce((sum, item) => sum + (item.percent ?? 0), 0) / module.lessons.length) : 0;
   const priceCents = modulePrice(module);
-  const price = module.free ? "Gratuito" : priceCents ? `R$ ${(priceCents / 100).toFixed(2).replace(".", ",")}` : "Preço indisponível";
-  return `<article class="module-card">
+  const price = module.free ? "Gratuito" : priceCents ? formatPrice(priceCents) : "Preço indisponível";
+  return `<article class="module-card module-card-${module.order}">
     <div class="module-meta"><span class="badge">${String(module.order).padStart(2, "0")}</span><span class="badge ${accessible ? "badge-free" : "badge-locked"}">${accessible ? "Acesso aberto" : "Prévia"}</span></div>
     <h3>${escapeHtml(module.title)}</h3>
     <p>${escapeHtml(module.shortDescription)}</p>
-    <p class="muted">${escapeHtml(price)}${!accessible ? " · pagamento único" : ""}</p>
+    <div class="module-price-row"><strong class="module-price">${escapeHtml(price)}</strong><span class="muted">${module.free ? "sem custo" : "pagamento único"}</span></div>
     ${renderProgress(percent, `Progresso em ${module.title}`)}
     <div class="progress-summary"><span>${module.lessons.length} aulas</span><span>${percent}%</span></div>
     <a class="button ${accessible ? "button-primary" : "button-outline"}" href="${routeHref(`/modulo/${encodeURIComponent(module.id)}`)}">${accessible ? "Explorar trilha" : "Ver prévia"}</a>
@@ -61,18 +65,44 @@ async function renderHome() {
   const summary = await getOverallProgress(allLessons());
   const next = getLastLesson(progress);
   const onboardingSkipped = preferences.get("onboardingSkipped", false);
+  const modules = getCourseModules();
+  const paidPrices = modules.filter((module) => !module.free).map(modulePrice).filter((price) => Number.isInteger(price) && price > 0);
+  const priceRange = paidPrices.length ? `${formatPrice(Math.min(...paidPrices))} a ${formatPrice(Math.max(...paidPrices))}` : "consulte os módulos";
   setPageTitle("Início");
   return `<section class="hero">
     <div>
-      <p class="eyebrow">APRENDER FAZENDO</p>
-      <h1>Olá${profile.name ? `, ${escapeHtml(profile.name)}` : ""}. Vamos aprender algo novo?</h1>
-      <p>Trilhas curtas e práticas para você ganhar confiança com a tecnologia, uma etapa de cada vez.</p>
+      <p class="eyebrow">VOCÊ CHEGOU AO BEARINFORCURSO</p>
+      <h1>Chega mais${profile.name ? `, ${escapeHtml(profile.name)}` : ", amigo"}!</h1>
+      <p>Se o computador ainda parece complicado, chegou ao lugar certo. Aqui ninguém é julgado nem apressado: vamos aprender passo a passo, com prática e explicações simples. Puxa uma cadeira — café passado, brasa acesa e a casa é sua.</p>
+      <ul class="hero-highlights" aria-label="O que você encontra no curso">
+        <li>Aulas práticas</li><li>Sem pressa</li><li>Do básico em diante</li>
+      </ul>
       <div class="hero-actions">
-        <a class="button button-secondary" href="${routeHref(next ? `/aula/${encodeURIComponent(next.lesson.id)}` : "/curso")}">${next ? "Continuar aprendendo" : "Explorar trilhas"}</a>
-        <a class="button button-quiet" href="#/progresso">Ver meu progresso</a>
+        <a class="button button-secondary" href="${routeHref(next ? `/aula/${encodeURIComponent(next.lesson.id)}` : "/curso")}">${next ? "Continuar aprendendo" : "Começar pela trilha gratuita"}</a>
+        <a class="button button-quiet" href="${routeHref("/curso")}">Conhecer o curso</a>
       </div>
     </div>
-    <div class="hero-art"><img src="./assets/icons/bearinforcurso-logo.svg" alt="Logo BearInforCurso: um urso com símbolo de aprendizagem" width="220" height="220"></div>
+    <div class="hero-art"><img src="./assets/icons/bearinforcurso-logo.svg" alt="Marca BearInforCurso: um urso geométrico diante de uma tela com um livro" width="220" height="220"></div>
+  </section>
+  <section class="section" id="como-funciona" aria-labelledby="how-heading">
+    <div class="page-heading"><p class="eyebrow">SEM COMPLICAÇÃO</p><h2 id="how-heading">Aprender aqui é leve e prático</h2><p>Uma conversa de cada vez, com exemplos para experimentar no seu próprio computador.</p></div>
+    <div class="card-grid course-info-grid">
+      <article class="card course-info-card"><span class="card-icon" aria-hidden="true">01</span><h3>Passos curtos</h3><p>Aulas diretas, com uma ideia por vez. Você pode parar e voltar quando quiser.</p></article>
+      <article class="card course-info-card"><span class="card-icon" aria-hidden="true">02</span><h3>Mão na massa</h3><p>Pratique com desafios tranquilos e dicas claras. Errar e tentar de novo faz parte.</p></article>
+      <article class="card course-info-card"><span class="card-icon" aria-hidden="true">03</span><h3>Seu ritmo, seu progresso</h3><p>Acompanhe o que já aprendeu. Seu progresso fica neste dispositivo e pode sincronizar ao entrar na sua conta.</p></article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="levels-heading">
+    <div class="page-heading"><p class="eyebrow">TRILHAS POR NÍVEL</p><h2 id="levels-heading">Escolha por onde quer começar</h2><p>Os níveis são uma sugestão, não uma prova nem uma escada obrigatória. Siga sua curiosidade.</p></div>
+    <div class="card-grid level-grid">
+      <article class="level-card level-card-beginner"><span class="level-label">NÍVEL 1 · INICIANTE</span><h3>Primeiros passos</h3><p>Ganhe confiança com arquivos, atalhos e navegação mais segura.</p><span class="badge badge-free">Trilha 1 gratuita</span></article>
+      <article class="level-card level-card-intermediate"><span class="level-label">NÍVEL 2 · INTERMEDIÁRIO</span><h3>Mais autonomia</h3><p>Pesquise melhor, organize seu navegador e crie documentos claros.</p><span class="badge">Trilhas 2 e 3</span></article>
+      <article class="level-card level-card-enthusiast"><span class="level-label">NÍVEL 3 · ENTUSIASTA</span><h3>Explore por dentro</h3><p>Entenda nuvem, privacidade e cuidados que mantêm a tecnologia funcionando.</p><span class="badge">Trilha 4</span></article>
+    </div>
+  </section>
+  <section class="section price-overview" aria-labelledby="price-heading">
+    <div><p class="eyebrow">PREÇO SEM SURPRESA</p><h2 id="price-heading">Uma trilha grátis. O resto, no seu tempo.</h2><p>A primeira trilha é gratuita. As demais são compradas separadamente, em pagamento único e com acesso permanente — sem mensalidade.</p></div>
+    <div class="price-overview-detail"><strong>${escapeHtml(priceRange)}</strong><span>valores sugeridos por módulo pago</span><span class="price-status">${APP_CONFIG.features.payments ? "Checkout disponível" : "Checkout em configuração · sem cobrança ativa"}</span></div>
   </section>
   <section class="section" aria-labelledby="progress-heading">
     <div class="section-heading"><div><p class="eyebrow">SUA JORNADA</p><h2 id="progress-heading">Progresso geral</h2></div><a href="#/progresso">Detalhes</a></div>
@@ -88,8 +118,8 @@ async function renderHome() {
   </section>
   ${!profile.name && !onboardingSkipped ? `<section class="section card" aria-labelledby="onboarding-title"><p class="eyebrow">COMECE POR AQUI</p><h2 id="onboarding-title">Personalize sua trilha</h2><p>Seu nome e nível ficam salvos apenas neste dispositivo. Você pode pular esta etapa.</p><form id="onboarding-form" class="inline-form"><label class="form-field">Como podemos chamar você?<input name="name" maxlength="60" autocomplete="given-name" placeholder="Seu nome (opcional)"></label><label class="form-field">Seu nível hoje<select name="level"><option value="">Escolher depois</option><option value="iniciante">Estou começando</option><option value="intermediario">Já conheço o básico</option><option value="entusiasta">Quero explorar mais a fundo</option></select></label><button class="button button-primary" type="submit">Salvar preferências</button><button class="button button-outline" type="button" data-action="skip-onboarding">Agora não</button></form></section>` : ""}
   <section class="section" aria-labelledby="modules-heading">
-    <div class="section-heading"><div><p class="eyebrow">TRILHAS DE APRENDIZAGEM</p><h2 id="modules-heading">Escolha seu próximo passo</h2></div><a href="#/curso">Ver todas as trilhas</a></div>
-    <div class="card-grid">${getCourseModules().map((module) => renderModuleCard(module, progress)).join("")}</div>
+    <div class="section-heading"><div><p class="eyebrow">CONHEÇA AS TRILHAS</p><h2 id="modules-heading">Escolha seu próximo passo</h2><p>Veja o conteúdo e o investimento de cada módulo.</p></div><a href="#/curso">Ver todas as trilhas</a></div>
+    <div class="card-grid">${modules.map((module) => renderModuleCard(module, progress)).join("")}</div>
   </section>
   <section class="section support-strip"><div><p class="eyebrow">APOIE O PROJETO</p><h2>Ajude a criar novas aulas</h2><p>Contribuição voluntária pelo PIX, sem cobrança automática.</p></div><button class="button button-primary" type="button" data-action="pix">Ajude o desenvolvedor</button></section>`;
 }
@@ -98,7 +128,7 @@ async function renderCourse() {
   const progress = await getProgress();
   setPageTitle("Trilhas");
   return `<header class="page-heading"><p class="eyebrow">BIBLIOTECA DE CONTEÚDOS</p><h1>Trilhas de informática</h1><p>Conteúdo prático para diferentes níveis. A primeira trilha está aberta gratuitamente.</p></header>
-  <div class="price-notice" role="note">Os preços são valores iniciais sugeridos e podem ser alterados no catálogo do Supabase. Checkout sujeito à habilitação da conta InfinitePay.</div>
+  <div class="price-notice" role="note">Valores sugeridos por módulo, em pagamento único e com acesso permanente. O checkout ainda está em configuração; nenhuma cobrança está ativa. Os preços podem ser alterados no catálogo do Supabase.</div>
   <div class="section card-grid">${getCourseModules().map((module) => renderModuleCard(module, progress)).join("")}</div>`;
 }
 
@@ -117,7 +147,7 @@ async function renderModule(moduleId) {
   return `<a class="back-link" href="#/curso">← Todas as trilhas</a>
     <header class="page-heading"><p class="eyebrow">TRILHA ${String(module.order).padStart(2, "0")}</p><h1>${escapeHtml(module.title)}</h1><p>${escapeHtml(module.description)}</p></header>
     <section class="module-detail-grid"><div class="card"><h2>Sobre esta trilha</h2><p>${escapeHtml(module.shortDescription)}</p><span class="badge ${accessible ? "badge-free" : "badge-locked"}">${module.free ? "Gratuita" : accessible ? "Acesso liberado" : "Prévia aberta"}</span></div>
-    ${accessible ? "" : `<aside class="card purchase-card"><p class="eyebrow">ACESSO PAGO</p><h2>Continue aprendendo</h2><p>${priceCents ? `Acesso permanente por R$ ${(priceCents / 100).toFixed(2).replace(".", ",")} em pagamento único.` : "O preço não está disponível agora."} O checkout usa a InfinitePay; a liberação acontece após confirmação no servidor.</p>${APP_CONFIG.features.payments ? `<button class="button button-primary" type="button" data-action="buy-module" data-module-id="${escapeHtml(module.id)}">Comprar acesso</button>` : `<button class="button button-outline" type="button" disabled>Checkout em configuração</button>`}${!getAuthSession()?.access_token ? `<p><a href="${routeHref("/login")}">Entre na sua conta</a> antes de comprar.</p>` : ""}</aside>`}</section>
+    ${accessible ? "" : `<aside class="card purchase-card"><p class="eyebrow">ACESSO PAGO</p><h2>Continue aprendendo</h2><p>${priceCents ? `Acesso permanente por ${formatPrice(priceCents)} em pagamento único.` : "O preço não está disponível agora."} O checkout usa a InfinitePay; a liberação acontece após confirmação no servidor.</p>${APP_CONFIG.features.payments ? `<button class="button button-primary" type="button" data-action="buy-module" data-module-id="${escapeHtml(module.id)}">Comprar acesso</button>` : `<button class="button button-outline" type="button" disabled>Checkout em configuração</button>`}${!getAuthSession()?.access_token ? `<p><a href="${routeHref("/login")}">Entre na sua conta</a> antes de comprar.</p>` : ""}</aside>`}</section>
     <section class="section"><h2>Aulas desta trilha</h2><ol class="lesson-list">${lessonItems}</ol></section>`;
 }
 

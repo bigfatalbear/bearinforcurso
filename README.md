@@ -21,6 +21,6 @@ npm run build
 
 Consulte [docs/README.md](docs/README.md) para configuração, Supabase, deploy, conteúdo e segurança.
 
-**Integrações externas:** Supabase Auth e sincronização estão configurados com chave pública e políticas RLS. A integração InfinitePay já tem criação de pedido e verificação do pagamento no servidor, mas continua desativada até configurar a conta e a chave de API nas Edge Functions. Valores sugeridos: R$ 9,90, R$ 12,90 e R$ 14,90 por módulo pago; revise antes de habilitar cobranças.
+**Integrações externas:** Supabase Auth e sincronização estão configurados com chave pública e políticas RLS. A integração InfinitePay já tem criação de pedido e verificação do pagamento no servidor, mas continua desativada até configurar a conta e a chave de API nas Edge Functions. Preços sugeridos: R$ 19,90, R$ 24,90 e R$ 29,90 por módulo pago, em pagamento único; checkout sem cobrança ativa.
 
 Identificador público do projeto: `2dfce9de-de4b-57ae-a291-a170c20195cd`.

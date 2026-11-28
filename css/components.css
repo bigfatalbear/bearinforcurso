@@ -90,31 +90,58 @@ button.button {
   padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 85% 20%, rgb(16 185 129 / 25%), transparent 29%),
-    linear-gradient(130deg, #101b2c, #1d3554);
+    radial-gradient(circle at 82% 18%, rgb(255 194 104 / 38%), transparent 26%),
+    radial-gradient(circle at 18% 100%, rgb(222 91 103 / 32%), transparent 38%),
+    linear-gradient(125deg, #34213f, #693653 68%, #8d4550);
   color: #f7fafc;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 20px 50px rgb(75 36 61 / 24%);
 }
 
 .hero h1 {
   max-width: 14ch;
   margin-bottom: var(--space-4);
+  color: #fffaf3;
 }
 
 .hero p {
   max-width: 54ch;
-  color: #c8d6e6;
+  color: #f4e7e9;
+}
+
+.hero .eyebrow {
+  color: #ffda8b;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-highlights li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 27%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 9%);
+  color: #fff8f2;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .hero-art {
   display: grid;
   min-height: 220px;
   place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 229 183 / 24%), rgb(255 255 255 / 4%) 68%, transparent 69%);
 }
 
 .hero-art img {
   width: min(72%, 250px);
-  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 26%));
+  filter: drop-shadow(0 18px 22px rgb(21 10 20 / 30%));
 }
 
 .section {
@@ -141,6 +168,134 @@ button.button {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
+}
+
+.hero-actions .button-secondary {
+  background: #ffd16b;
+  color: #382336;
+}
+
+.hero-actions .button-secondary:hover {
+  background: #ffdf91;
+}
+
+.hero-actions .button-quiet {
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: var(--radius-sm);
+  color: #fffaf3;
+}
+
+.hero-actions .button-quiet:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.course-info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.course-info-card {
+  border-top: 4px solid var(--color-primary);
+}
+
+.course-info-card:nth-child(2) {
+  border-top-color: var(--color-secondary);
+}
+
+.course-info-card:nth-child(3) {
+  border-top-color: #e8a22a;
+}
+
+.course-info-card .card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--color-surface-2);
+  font-size: 0.95rem;
+}
+
+.level-card {
+  min-height: 220px;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: linear-gradient(150deg, var(--color-surface), var(--color-surface-2));
+  box-shadow: var(--shadow-sm);
+}
+
+.level-card-intermediate {
+  border-top-color: var(--color-secondary);
+}
+
+.level-card-enthusiast {
+  border-top-color: #e8a22a;
+}
+
+.level-label {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.level-card-intermediate .level-label {
+  color: var(--color-success);
+}
+
+.level-card-enthusiast .level-label {
+  color: var(--color-warning);
+}
+
+.price-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 1px solid #e8bd7a;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 90% 0%, rgb(255 220 145 / 34%), transparent 32%),
+    linear-gradient(115deg, #fff5df, #fffdfa 70%);
+  box-shadow: var(--shadow-sm);
+}
+
+.price-overview h2,
+.price-overview p {
+  margin-bottom: var(--space-2);
+}
+
+.price-overview .eyebrow {
+  color: #8a5700;
+}
+
+.price-overview-detail {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.price-overview-detail strong {
+  color: #73354a;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.price-overview-detail > span {
+  color: #65576b;
+  font-size: 0.9rem;
+}
+
+.price-overview-detail .price-status {
+  margin-top: var(--space-2);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #f8e6c1;
+  color: #68460d;
+  font-size: 0.78rem;
+  font-weight: 750;
 }
 
 .learning-milestone {
@@ -482,7 +637,7 @@ button.button {
   place-items: center;
   margin-bottom: var(--space-4);
   border-radius: 15px;
-  background: rgb(79 70 229 / 10%);
+  background: rgb(185 62 91 / 12%);
   color: var(--color-primary);
   font-size: 1.3rem;
   font-weight: 800;
@@ -495,8 +650,37 @@ button.button {
   align-items: flex-start;
 }
 
+.module-card-1 {
+  border-top: 4px solid var(--color-secondary);
+}
+
+.module-card-2 {
+  border-top: 4px solid var(--color-primary);
+}
+
+.module-card-3 {
+  border-top: 4px solid #d28531;
+}
+
+.module-card-4 {
+  border-top: 4px solid #6b5bb5;
+}
+
 .module-card .button {
   margin-top: auto;
+}
+
+.module-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0.15rem 0 var(--space-3);
+}
+
+.module-price {
+  color: var(--color-primary);
+  font-size: 1.2rem;
 }
 
 .module-meta {
@@ -539,7 +723,7 @@ button.button {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #10b981, #4f46e5);
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
   transition: width 180ms ease;
 }
 

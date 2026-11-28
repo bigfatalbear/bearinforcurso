@@ -38,6 +38,10 @@ export function routeHref(path) {
   return `#${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+export function getAppBaseUrl(currentUrl) {
+  return new URL("./", currentUrl).href;
+}
+
 export function safeLessonRoute(path) {
   return typeof path === "string" && /^\/aula\/[a-z0-9_-]+$/i.test(path) ? path : null;
 }

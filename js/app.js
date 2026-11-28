@@ -1,6 +1,7 @@
 import { APP_CONFIG } from "./config.js";
 import { courseModules, findLesson, findModule, getCourseModules, setCourseModules, allLessons, validateCourse } from "./course-data.js";
 import { getLocalProfile, updateLocalProfile, authStatus, signIn, signUp, requestPasswordRecovery, updatePassword, signOut, getAuthSession, completeAuthCallback } from "./auth.js";
+import { localizeAuthError } from "./auth-errors.js";
 import { getLessonProgress, getOverallProgress, getProgress, saveLessonProgress } from "./state.js";
 import { storage, preferences } from "./storage.js";
 import { parseRoute, navigate, routeHref, safeLessonRoute } from "./router.js";
@@ -797,7 +798,7 @@ document.addEventListener("submit", (event) => {
       if (feedback) feedback.textContent = action === "cadastro"
         ? getAuthSession()?.access_token
           ? "Conta criada. Vamos começar sua aula."
-          : "Cadastro enviado. Confirme seu e-mail para ativar a conta; depois, entre para começar a aula."
+          : "Cadastro recebido! Verifique seu e-mail e clique no link enviado para confirmar o cadastro. Se não encontrar a mensagem, confira também a pasta de spam ou lixo eletrônico."
         : action === "recuperar-senha"
           ? "Se a conta existir, você receberá instruções por e-mail."
           : "Operação concluída.";
@@ -808,7 +809,7 @@ document.addEventListener("submit", (event) => {
         navigate(nextPath || "/perfil");
       }
     }).catch((error) => {
-      if (feedback) feedback.textContent = error.message;
+      if (feedback) feedback.textContent = localizeAuthError(error.message);
     }).finally(() => { submit.disabled = false; });
   }
 });

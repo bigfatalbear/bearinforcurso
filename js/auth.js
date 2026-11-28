@@ -1,6 +1,8 @@
 import { APP_CONFIG } from "./config.js";
 import { getLearnerProfile, saveLearnerProfile } from "./state.js";
 import { parseAuthCallback } from "./auth-callback.js";
+import { localizeAuthError } from "./auth-errors.js";
+import { getAppBaseUrl } from "./router.js";
 
 export function authStatus() {
   return {
@@ -26,6 +28,10 @@ function saveSession(session) {
     localStorage.setItem("bearinforcurso:auth-session", JSON.stringify(stored));
   }
   else localStorage.removeItem("bearinforcurso:auth-session");
+}
+
+function authRedirectQuery() {
+  return new URLSearchParams({ redirect_to: getAppBaseUrl(window.location.href) }).toString();
 }
 
 async function refreshSession(session) {
@@ -67,7 +73,7 @@ async function authRequest(path, { method = "POST", body, authenticated = false 
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
     const message = result.msg || result.message || result.error_description || "Não foi possível concluir a operação da conta.";
-    throw new Error(message);
+    throw new Error(localizeAuthError(message));
   }
   return result;
 }
@@ -80,13 +86,13 @@ export async function signIn(email, password) {
 }
 
 export async function signUp(email, password, name = "") {
-  const result = await authRequest("signup", { body: { email, password, data: { name } } });
+  const result = await authRequest(`signup?${authRedirectQuery()}`, { body: { email, password, data: { name } } });
   if (result.access_token) saveSession(result);
   return result;
 }
 
 export async function requestPasswordRecovery(email) {
-  await authRequest("recover", { body: { email } });
+  await authRequest(`recover?${authRedirectQuery()}`, { body: { email } });
 }
 
 export async function updatePassword(password) {

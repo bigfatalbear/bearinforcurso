@@ -1,20 +1,20 @@
 {
   "id": "./",
-  "name": "BearInforCurso — informática na prática",
+  "name": "BearInforCurso — cursos de tecnologia e dados",
   "short_name": "BearInforCurso",
-  "description": "Trilhas interativas de informática para aprender fazendo.",
+  "description": "Cursos de tecnologia e dados, com informática prática para aprender passo a passo.",
   "start_url": "./#/inicio",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#30203d",
-  "theme_color": "#30203d",
+  "background_color": "#f5f8fb",
+  "theme_color": "#0e3c61",
   "lang": "pt-BR",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./assets/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./assets/icons/bearinforcurso-mark.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],

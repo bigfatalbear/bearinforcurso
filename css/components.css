@@ -90,11 +90,11 @@ button.button {
   padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 82% 18%, rgb(255 194 104 / 38%), transparent 26%),
-    radial-gradient(circle at 18% 100%, rgb(222 91 103 / 32%), transparent 38%),
-    linear-gradient(125deg, #34213f, #693653 68%, #8d4550);
+    radial-gradient(circle at 82% 18%, rgb(255 196 91 / 35%), transparent 26%),
+    radial-gradient(circle at 18% 100%, rgb(35 120 159 / 38%), transparent 38%),
+    linear-gradient(125deg, #0d3554, #155a82 68%, #1c6b8d);
   color: #f7fafc;
-  box-shadow: 0 20px 50px rgb(75 36 61 / 24%);
+  box-shadow: 0 20px 50px rgb(15 50 75 / 24%);
 }
 
 .hero h1 {
@@ -133,15 +133,19 @@ button.button {
 
 .hero-art {
   display: grid;
-  min-height: 220px;
   place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 229 183 / 24%), rgb(255 255 255 / 4%) 68%, transparent 69%);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 16px 35px rgb(4 28 47 / 25%);
 }
 
 .hero-art img {
-  width: min(72%, 250px);
-  filter: drop-shadow(0 18px 22px rgb(21 10 20 / 30%));
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
 }
 
 .section {
@@ -172,7 +176,7 @@ button.button {
 
 .hero-actions .button-secondary {
   background: #ffd16b;
-  color: #382336;
+  color: #093654;
 }
 
 .hero-actions .button-secondary:hover {
@@ -258,7 +262,7 @@ button.button {
   border-radius: var(--radius-md);
   background:
     radial-gradient(circle at 90% 0%, rgb(255 220 145 / 34%), transparent 32%),
-    linear-gradient(115deg, #fff5df, #fffdfa 70%);
+    linear-gradient(115deg, #fff5df, #fff 70%);
   box-shadow: var(--shadow-sm);
 }
 
@@ -278,13 +282,13 @@ button.button {
 }
 
 .price-overview-detail strong {
-  color: #73354a;
+  color: #124e76;
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.2;
 }
 
 .price-overview-detail > span {
-  color: #65576b;
+  color: #526a7c;
   font-size: 0.9rem;
 }
 
@@ -637,7 +641,7 @@ button.button {
   place-items: center;
   margin-bottom: var(--space-4);
   border-radius: 15px;
-  background: rgb(185 62 91 / 12%);
+  background: rgb(18 78 118 / 10%);
   color: var(--color-primary);
   font-size: 1.3rem;
   font-weight: 800;
@@ -663,7 +667,7 @@ button.button {
 }
 
 .module-card-4 {
-  border-top: 4px solid #6b5bb5;
+  border-top: 4px solid #2585a6;
 }
 
 .module-card .button {

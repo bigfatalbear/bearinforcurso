@@ -2,7 +2,7 @@ import { escapeHtml, formatShortcutText } from "./ui/dom.js";
 
 export function renderLessonCard(card, index, total) {
   const heading = `<div class="lesson-topline"><span class="badge">Etapa ${index + 1} de ${total}</span><span class="muted">${escapeHtml(card.type)}</span></div><h2 class="lesson-card-title">${escapeHtml(card.title)}</h2>`;
-  const visualPath = card.visual === "keyboard" ? "./assets/images/keyboard-demo.svg" : "./assets/icons/bearinforcurso-logo.svg";
+  const visualPath = card.visual === "keyboard" ? "./assets/images/keyboard-demo.svg" : "./assets/icons/bearinforcurso-mark.png";
   const visual = card.visual ? `<div class="lesson-visual" role="group" aria-label="Ilustração da etapa"><img src="${visualPath}" alt="" width="720" height="300">${renderHotspots(card.hotspots)}</div>` : "";
   const text = card.text ? `<p>${formatShortcutText(card.text)}</p>` : "";
   switch (card.type) {

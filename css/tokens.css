@@ -1,25 +1,25 @@
 :root {
   color-scheme: light;
-  --color-bg: #fff8f1;
-  --color-surface: #fffdfa;
-  --color-surface-2: #f6e8df;
-  --color-text: #2a1c30;
-  --color-text-muted: #65576b;
-  --color-primary: #b93e5b;
-  --color-primary-hover: #96324a;
-  --color-secondary: #2d8a6e;
-  --color-success: #267456;
-  --color-warning: #8a5700;
+  --color-bg: #f5f8fb;
+  --color-surface: #fff;
+  --color-surface-2: #edf3f7;
+  --color-text: #172e40;
+  --color-text-muted: #526a7c;
+  --color-primary: #124e76;
+  --color-primary-hover: #0b3d60;
+  --color-secondary: #f2ad3b;
+  --color-success: #237854;
+  --color-warning: #8a5c08;
   --color-danger: #b42318;
-  --color-border: #e8d8cf;
-  --color-focus: #f4a51c;
-  --color-topbar: #30203d;
+  --color-border: #d4e0e8;
+  --color-focus: #f1a62a;
+  --color-topbar: #0e3c61;
   --radius-sm: 0.55rem;
   --radius-md: 0.9rem;
   --radius-lg: 1.4rem;
-  --shadow-sm: 0 4px 14px rgb(66 35 58 / 8%);
-  --shadow-md: 0 16px 40px rgb(66 35 58 / 13%);
-  --shadow-lg: 0 24px 70px rgb(66 35 58 / 24%);
+  --shadow-sm: 0 4px 14px rgb(24 57 81 / 8%);
+  --shadow-md: 0 16px 40px rgb(24 57 81 / 13%);
+  --shadow-lg: 0 24px 70px rgb(24 57 81 / 24%);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -34,19 +34,19 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #17111d;
-  --color-surface: #211a28;
-  --color-surface-2: #30263a;
-  --color-text: #f5eef6;
-  --color-text-muted: #c4b8cb;
-  --color-border: #493c50;
-  --color-primary: #ff8291;
-  --color-primary-hover: #ffa0aa;
-  --color-secondary: #58cda2;
-  --color-success: #6ee7b7;
-  --color-warning: #fbbf24;
+  --color-bg: #0e1721;
+  --color-surface: #152536;
+  --color-surface-2: #21364a;
+  --color-text: #eff6fb;
+  --color-text-muted: #b6c7d4;
+  --color-border: #314a5e;
+  --color-primary: #76bce1;
+  --color-primary-hover: #9ad0eb;
+  --color-secondary: #f6bf55;
+  --color-success: #73d5ad;
+  --color-warning: #ffd17a;
   --color-danger: #fda29b;
-  --color-topbar: #21172b;
+  --color-topbar: #0a2e4b;
   --shadow-sm: 0 4px 14px rgb(0 0 0 / 20%);
   --shadow-md: 0 16px 40px rgb(0 0 0 / 25%);
   --shadow-lg: 0 24px 70px rgb(0 0 0 / 38%);
@@ -55,18 +55,18 @@
 @media (prefers-color-scheme: dark) {
   [data-theme="system"] {
     color-scheme: dark;
-    --color-bg: #17111d;
-    --color-surface: #211a28;
-    --color-surface-2: #30263a;
-    --color-text: #f5eef6;
-    --color-text-muted: #c4b8cb;
-    --color-border: #493c50;
-    --color-primary: #ff8291;
-    --color-primary-hover: #ffa0aa;
-    --color-secondary: #58cda2;
-    --color-success: #6ee7b7;
-    --color-warning: #fbbf24;
-    --color-topbar: #21172b;
+    --color-bg: #0e1721;
+    --color-surface: #152536;
+    --color-surface-2: #21364a;
+    --color-text: #eff6fb;
+    --color-text-muted: #b6c7d4;
+    --color-border: #314a5e;
+    --color-primary: #76bce1;
+    --color-primary-hover: #9ad0eb;
+    --color-secondary: #f6bf55;
+    --color-success: #73d5ad;
+    --color-warning: #ffd17a;
+    --color-topbar: #0a2e4b;
   }
 }
 
@@ -79,22 +79,22 @@
 }
 
 [data-theme="dark"] .badge-free {
-  background: #174436;
-  color: #b7f4d8;
+  background: #164a3e;
+  color: #b8f5db;
 }
 
 [data-theme="dark"] .badge-locked {
-  background: #493716;
-  color: #ffe4a3;
+  background: #493d1e;
+  color: #ffe7b0;
 }
 
 [data-theme="dark"] .price-overview {
-  border-color: #72552d;
-  background: linear-gradient(115deg, #33281c, var(--color-surface) 70%);
+  border-color: #725b36;
+  background: linear-gradient(115deg, #27384a, var(--color-surface) 70%);
 }
 
 [data-theme="dark"] .price-overview .eyebrow {
-  color: #ffcf70;
+  color: #ffd17a;
 }
 
 [data-theme="dark"] .price-overview-detail strong,
@@ -103,28 +103,28 @@
 }
 
 [data-theme="dark"] .price-overview-detail .price-status {
-  background: #493716;
-  color: #ffe4a3;
+  background: #493d1e;
+  color: #ffe7b0;
 }
 
 @media (prefers-color-scheme: dark) {
   [data-theme="system"] .badge-free {
-    background: #174436;
-    color: #b7f4d8;
+    background: #164a3e;
+    color: #b8f5db;
   }
 
   [data-theme="system"] .badge-locked {
-    background: #493716;
-    color: #ffe4a3;
+    background: #493d1e;
+    color: #ffe7b0;
   }
 
   [data-theme="system"] .price-overview {
-    border-color: #72552d;
-    background: linear-gradient(115deg, #33281c, var(--color-surface) 70%);
+    border-color: #725b36;
+    background: linear-gradient(115deg, #27384a, var(--color-surface) 70%);
   }
 
   [data-theme="system"] .price-overview .eyebrow {
-    color: #ffcf70;
+    color: #ffd17a;
   }
 
   [data-theme="system"] .price-overview-detail strong,
@@ -133,7 +133,7 @@
   }
 
   [data-theme="system"] .price-overview-detail .price-status {
-    background: #493716;
-    color: #ffe4a3;
+    background: #493d1e;
+    color: #ffe7b0;
   }
 }

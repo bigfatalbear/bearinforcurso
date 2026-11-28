@@ -32,6 +32,9 @@
 .brand img {
   width: 42px;
   height: 42px;
+  border-radius: 0.65rem;
+  background: #fff;
+  object-fit: cover;
 }
 
 .brand-accent {

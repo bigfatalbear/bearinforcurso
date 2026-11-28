@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "bearinforcurso-static-";
-const CACHE_VERSION = `${CACHE_PREFIX}0.1.8`;
+const CACHE_VERSION = `${CACHE_PREFIX}0.1.9`;
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -13,8 +13,8 @@ const PRECACHE_URLS = [
   "./css/components.css",
   "./css/responsive.css",
   "./css/accessibility.css",
-  "./assets/icons/icon.svg",
-  "./assets/icons/bearinforcurso-logo.svg",
+  "./assets/icons/bearinforcurso-mark.png",
+  "./assets/images/bearinforcurso-brand.jpg",
   "./assets/images/keyboard-demo.svg",
   "./assets/images/pix-qr.svg",
   "./js/app.js",

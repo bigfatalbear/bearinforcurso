@@ -99,11 +99,11 @@
   }
 
   .hero-art {
-    min-height: 120px;
+    min-height: 0;
   }
 
   .hero-art img {
-    width: 118px;
+    width: 100%;
   }
 
   .card-grid {

@@ -82,7 +82,7 @@ async function renderHome() {
         <a class="button button-quiet" href="${routeHref("/curso")}">Conhecer o curso</a>
       </div>
     </div>
-    <div class="hero-art"><img src="./assets/icons/bearinforcurso-logo.svg" alt="Marca BearInforCurso: um urso geométrico diante de uma tela com um livro" width="220" height="220"></div>
+    <div class="hero-art"><img src="./assets/images/bearinforcurso-brand.jpg" alt="Logo oficial BearInforCurso — cursos de tecnologia e dados" width="1408" height="768"></div>
   </section>
   <section class="section" id="como-funciona" aria-labelledby="how-heading">
     <div class="page-heading"><p class="eyebrow">SEM COMPLICAÇÃO</p><h2 id="how-heading">Aprender aqui é leve e prático</h2><p>Uma conversa de cada vez, com exemplos para experimentar no seu próprio computador.</p></div>
@@ -240,7 +240,7 @@ function renderHotspotEditor(lesson) {
   const card = cards[adminHotspotCardIndex];
   const hotspots = Array.isArray(card.hotspots) ? card.hotspots : [];
   adminHotspotIndex = hotspots.length ? Math.max(0, Math.min(adminHotspotIndex, hotspots.length - 1)) : -1;
-  const image = card.visual === "keyboard" ? "./assets/images/keyboard-demo.svg" : "./assets/icons/bearinforcurso-logo.svg";
+  const image = card.visual === "keyboard" ? "./assets/images/keyboard-demo.svg" : "./assets/icons/bearinforcurso-mark.png";
   const selected = hotspots[adminHotspotIndex];
   return `<div class="hotspot-editor">
     <label class="form-field">Etapa<select id="hotspot-card-select">${cards.map((item, index) => `<option value="${index}" ${index === adminHotspotCardIndex ? "selected" : ""}>${index + 1}. ${escapeHtml(item.title)}</option>`).join("")}</select></label>

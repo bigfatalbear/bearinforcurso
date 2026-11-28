@@ -14,6 +14,10 @@ npm start
 
 O servidor local escuta `127.0.0.1:4173` e serve apenas os assets públicos da aplicação. Para outra porta, use `$env:PORT=4174; npm start`.
 
+## Identidade visual
+
+O logo oficial fornecido para o curso está em `assets/images/bearinforcurso-brand.jpg`. O recorte do urso usado no cabeçalho, favicon e ícone PWA está em `assets/icons/bearinforcurso-mark.png`.
+
 Comandos:
 
 | Comando | Finalidade |
